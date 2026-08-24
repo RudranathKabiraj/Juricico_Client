@@ -1,0 +1,370 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b0b0a;
+  --color-coal: #131210;
+  --color-soot: #1b1915;
+  --color-ivory: #f3efe7;
+  --color-bone: #e7dfd0;
+  --color-sand: #d8cfbd;
+  --color-gold: #b49a6a;
+  --color-bronze: #8c7350;
+  --color-fog: #97907f;
+  --color-smoke: #6e6857;
+  --color-line: rgb(243 239 231 / 0.14);
+  --color-line-strong: rgb(243 239 231 / 0.28);
+  --color-line-dark: rgb(11 11 10 / 0.16);
+  --color-line-dark-strong: rgb(11 11 10 / 0.34);
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+
+  --ease-precise: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee: marquee 42s linear infinite;
+  --animate-pulse-dot: pulse-dot 2.4s ease-in-out infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.35;
+      transform: scale(0.72);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Lenis smooth-scroll integration */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-ink text-ivory font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  html.has-cursor,
+  html.has-cursor a,
+  html.has-cursor button,
+  html.has-cursor [role="button"],
+  html.has-cursor input,
+  html.has-cursor textarea,
+  html.has-cursor select,
+  html.has-cursor label {
+    cursor: none;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-ink);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-soot);
+    border-radius: 999px;
+    border: 2px solid var(--color-ink);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-bronze);
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-14;
+  }
+
+  .label {
+    @apply font-sans text-[11px] font-medium uppercase leading-none tracking-[0.24em];
+  }
+
+  .label-sm {
+    @apply font-sans text-[10px] font-medium uppercase leading-none tracking-[0.28em];
+  }
+
+  .display {
+    @apply font-display font-medium leading-[0.95] tracking-[-0.01em];
+  }
+
+  .link-line {
+    position: relative;
+  }
+  .link-line::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s var(--ease-precise);
+  }
+  .link-line:hover::after,
+  .link-line[aria-current="page"]::after,
+  .link-line:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .btn,
+  .btn-solid,
+  .btn-gold,
+  .btn-ghost,
+  .btn-ghost-dark {
+    @apply relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full px-7 py-4 text-[12px] font-semibold uppercase tracking-[0.18em] transition-colors duration-500;
+  }
+  .btn-solid {
+    @apply bg-ivory text-ink hover:bg-gold;
+  }
+  .btn-gold {
+    @apply bg-gold text-ink hover:bg-ivory;
+  }
+  .btn-ghost {
+    @apply border border-line-strong text-ivory hover:border-gold hover:text-gold;
+  }
+  .btn-ghost-dark {
+    @apply border border-line-dark-strong text-ink hover:border-bronze hover:text-bronze;
+  }
+  .btn .btn-arrow {
+    transition: transform 0.5s var(--ease-precise);
+  }
+  .btn:hover .btn-arrow {
+    transform: translateX(6px);
+  }
+
+  .field {
+    @apply w-full rounded-none border-0 border-b border-line bg-transparent px-0 py-4 text-[15px] text-ivory placeholder:text-smoke focus:border-gold focus:outline-none focus:ring-0 transition-colors duration-300;
+    color-scheme: dark;
+  }
+  .field-label {
+    @apply mb-1 block font-sans text-[10px] font-medium uppercase leading-none tracking-[0.28em] text-fog;
+  }
+  .field-error {
+    @apply mt-2 text-[12px] text-[#d98f6a];
+  }
+  select.field option {
+    background: var(--color-coal);
+    color: var(--color-ivory);
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgb(243 239 231 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(243 239 231 / 0.05) 1px, transparent 1px);
+    background-size: 88px 88px;
+  }
+  .grid-bg-dark {
+    background-image:
+      linear-gradient(to right, rgb(11 11 10 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(11 11 10 / 0.05) 1px, transparent 1px);
+    background-size: 88px 88px;
+  }
+
+  .marquee-hover:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  .text-stroke-ivory {
+    -webkit-text-stroke: 1px rgb(243 239 231 / 0.22);
+    color: transparent;
+  }
+
+  .rise-line {
+    transform: translateY(110%);
+    animation: line-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .rise {
+    opacity: 0;
+    animation: rise-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .rise-down {
+    animation: rise-down 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  html.pre-loading .rise-line,
+  html.pre-loading .rise,
+  html.pre-loading .rise-down {
+    animation-delay: 4s !important;
+  }
+  .page-enter {
+    animation: page-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .cue-line {
+    transform-origin: top;
+    animation: cue-pulse 2.6s ease-in-out infinite;
+  }
+}
+
+@keyframes line-up {
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes rise-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes rise-down {
+  from {
+    transform: translateY(-80px);
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes cue-pulse {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.2);
+  }
+}
+
+.pre-fade {
+  animation: pre-fade 0.25s ease-out both;
+}
+.pre-bar {
+  transform-origin: left;
+  animation: pre-grow 0.24s ease-out both;
+}
+.pre-autohide {
+  animation: pre-autohide 0.01s linear 5s forwards;
+}
+
+/* Mobile / touch: CSS-only curtain lift — no JS wait */
+@media (pointer: coarse) {
+  html.pre-loading .rise-line,
+  html.pre-loading .rise,
+  html.pre-loading .rise-down {
+    animation-delay: 1.15s !important;
+  }
+  .pre-autohide {
+    animation: pre-exit-up 0.55s cubic-bezier(0.76, 0, 0.24, 1) 1.05s forwards;
+  }
+}
+
+@keyframes pre-exit-up {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@keyframes pre-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pre-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes pre-autohide {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+  @media (prefers-reduced-motion: reduce) {
+    .rise-line,
+    .rise {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+    html.pre-loading .rise-line,
+    html.pre-loading .rise {
+      animation-delay: 0s !important;
+    }
+  .rise-down {
+    animation: none;
+  }
+  .page-enter {
+    animation: none;
+  }
+  .cue-line {
+    animation: none;
+  }
+  .pre-fade,
+  .pre-bar {
+    animation: none;
+  }
+}
