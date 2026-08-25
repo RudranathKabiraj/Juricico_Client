@@ -160972,3 +160972,133 @@ https://react.dev/link/hydration-mismatch
         ...
  ||| 
 =====
+[36m[browser][39m ||| A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:
+
+- A server/client branch `if (typeof window !== 'undefined')`.
+- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.
+- Date formatting in a user's locale which doesn't match the server.
+- External changing data without sending a snapshot of it along with the HTML.
+- Invalid HTML tag nesting.
+
+It can also happen if the client has a browser extension installed which messes with the HTML before React loaded.
+
+https://react.dev/link/hydration-mismatch
+
+  ...
+    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>
+      <AppDevOverlayErrorBoundary globalError={[...]}>
+        <ReplaySsrOnlyErrors>
+        <DevRootHTTPAccessFallbackBoundary>
+          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>
+            <HTTPAccessFallbackErrorBoundary pathname="/" notFound={<NotAllowedRootHTTPFallbackError>} ...>
+              <RedirectBoundary>
+                <RedirectErrorBoundary router={{...}}>
+                  <Head>
+                  <__next_root_layout_boundary__>
+                    <SegmentViewNode type="layout" pagePath="layout.tsx">
+                      <SegmentTrieNode>
+                      <link>
+                      <script>
+                      <script>
+                      <script>
+                      <script>
+                      <script>
+                      <script>
+                      <Layout>
+                        <html lang="en" className="pre-loadin..." data-scroll-behavior="smooth">
+                          <body
+-                           className="antigravity-scroll-lock"
+                          >
+                  ...
+ ||| 
+=====
+[31m[1m⨯[22m[39m ||| Attempted to call createMotionComponent() from the server but createMotionComponent is on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.
+=====
+[36m[browser][39m ||| [31mUncaught Error: Attempted to call createMotionComponent() from the server but createMotionComponent is on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.[39m
+[31m    at eval (components\layout\Footer.tsx:86:27)
+    at Array.map (<anonymous>:1:18)
+    at Footer (components\layout\Footer.tsx:82:29)[39m
+  [90m84 |[0m                 [36mconst[0m icon = socialIcons[key];
+  [90m85 |[0m                 [36mreturn[0m (
+[31m[1m>[0m [90m86 |[0m                   <motion.a
+  [90m   |[0m                           [31m[1m^[0m
+  [90m87 |[0m                     key={s.label}
+  [90m88 |[0m                     href={s.href}
+  [90m89 |[0m                     target=[32m"_blank"[0m
+=====
+[31m[1m⨯[22m[39m ||| Attempted to call createMotionComponent() from the server but createMotionComponent is on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.
+=====
+[31m[1m⨯[22m[39m ||| Attempted to call createMotionComponent() from the server but createMotionComponent is on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.
+=====
+[36m[browser][39m ||| [31mUncaught Error: Attempted to call createMotionComponent() from the server but createMotionComponent is on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.[39m
+[31m    at eval (components\layout\Footer.tsx:86:27)
+    at Array.map (<anonymous>:1:18)
+    at Footer (components\layout\Footer.tsx:82:29)[39m
+  [90m84 |[0m                 [36mconst[0m icon = socialIcons[key];
+  [90m85 |[0m                 [36mreturn[0m (
+[31m[1m>[0m [90m86 |[0m                   <motion.a
+  [90m   |[0m                           [31m[1m^[0m
+  [90m87 |[0m                     key={s.label}
+  [90m88 |[0m                     href={s.href}
+  [90m89 |[0m                     target=[32m"_blank"[0m
+=====
+[31m[1m⨯[22m[39m ||| cities is not defined
+=====
+[36m[browser][39m ||| [31mUncaught ReferenceError: cities is not defined[39m
+[31m    at AboutPage (app\about\page.tsx:17:15)[39m
+  [90m15 |[0m
+  [90m16 |[0m [36mexport[0m [36mdefault[0m [36mfunction[0m [33mAboutPage[0m() {
+[31m[1m>[0m [90m17 |[0m   [36mconst[0m row = [...cities, ...cities];
+  [90m   |[0m               [31m[1m^[0m
+  [90m18 |[0m
+  [90m19 |[0m   [36mreturn[0m (
+  [90m20 |[0m     <>
+=====
+[31m[1m⨯[22m[39m ||| cities is not defined
+=====
+[36m[browser][39m ||| [31mUncaught ReferenceError: cities is not defined[39m
+[31m    at AboutPage (app\about\page.tsx:17:15)[39m
+  [90m15 |[0m
+  [90m16 |[0m [36mexport[0m [36mdefault[0m [36mfunction[0m [33mAboutPage[0m() {
+[31m[1m>[0m [90m17 |[0m   [36mconst[0m row = [...cities, ...cities];
+  [90m   |[0m               [31m[1m^[0m
+  [90m18 |[0m
+  [90m19 |[0m   [36mreturn[0m (
+  [90m20 |[0m     <>
+=====
+[31m[1m⨯[22m[39m ||| EyebrowRow is not defined
+=====
+[31m[1m⨯[22m[39m ||| EyebrowRow is not defined
+=====
+[36m[browser][39m ||| [31mUncaught ReferenceError: EyebrowRow is not defined[39m
+[31m    at AboutPage (app\about\page.tsx:32:12)[39m
+  [90m30 |[0m         />
+  [90m31 |[0m         <div className=[32m"shell relative pb-20 pt-36 md:pb-28 md:pt...[0m
+[31m[1m>[0m [90m32 |[0m           <[33mEyebrowRow[0m left=[32m"About"[0m right=[32m"Juridico Consultancy & ...[0m
+  [90m   |[0m            [31m[1m^[0m
+  [90m33 |[0m           <h1 className=[32m"display mt-12 max-w-[25ch] text-balance ...[0m
+  [90m34 |[0m             <[33mAnimatedLines[0m
+  [90m35 |[0m               lines={[
+=====
+[36m[browser][39m ||| [31mUncaught ReferenceError: EyebrowRow is not defined[39m
+[31m    at AboutPage (app\about\page.tsx:32:12)[39m
+  [90m30 |[0m         />
+  [90m31 |[0m         <div className=[32m"shell relative pb-20 pt-36 md:pb-28 md:pt...[0m
+[31m[1m>[0m [90m32 |[0m           <[33mEyebrowRow[0m left=[32m"About"[0m right=[32m"Juridico Consultancy & ...[0m
+  [90m   |[0m            [31m[1m^[0m
+  [90m33 |[0m           <h1 className=[32m"display mt-12 max-w-[25ch] text-balance ...[0m
+  [90m34 |[0m             <[33mAnimatedLines[0m
+  [90m35 |[0m               lines={[
+=====
+[31m[1m⨯[22m[39m ||| EyebrowRow is not defined
+=====
+[36m[browser][39m ||| [31mUncaught ReferenceError: EyebrowRow is not defined[39m
+[31m    at AboutPage (app\about\page.tsx:32:12)[39m
+  [90m30 |[0m         />
+  [90m31 |[0m         <div className=[32m"shell relative pb-20 pt-36 md:pb-28 md:pt...[0m
+[31m[1m>[0m [90m32 |[0m           <[33mEyebrowRow[0m left=[32m"About"[0m right=[32m"Juridico Consultancy & ...[0m
+  [90m   |[0m            [31m[1m^[0m
+  [90m33 |[0m           <h1 className=[32m"display mt-12 max-w-[25ch] text-balance ...[0m
+  [90m34 |[0m             <[33mAnimatedLines[0m
+  [90m35 |[0m               lines={[
+=====

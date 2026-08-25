@@ -24,7 +24,7 @@ export function SectionHeading({
           dark ? "text-fog" : "text-bronze"
         )}
       >
-        <span className="label-sm tabular-nums">§ {index}</span>
+        <span className="label-sm tabular-nums">{index}</span>
         <span className={`h-px w-10 ${dark ? "bg-line" : "bg-line-dark"}`} aria-hidden />
         <span className="label-sm">{eyebrow}</span>
       </div>

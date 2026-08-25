@@ -7,6 +7,14 @@ export function Locations() {
 
   return (
     <section className="relative overflow-hidden bg-ink pb-12 md:pb-16">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 60% 50% at 20% 55%, rgba(180,154,106,0.08), transparent 70%), radial-gradient(ellipse 50% 45% at 80% 35%, rgba(140,115,80,0.06), transparent 65%)",
+        }}
+      />
       <div className="shell pt-12 md:pt-16">
         <SectionHeading index="02" eyebrow="Presence" />
         <h2 className="display text-[clamp(2rem,4vw,3.5rem)] max-w-[20ch] text-balance mt-4 text-ivory">

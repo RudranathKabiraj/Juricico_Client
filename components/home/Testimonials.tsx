@@ -39,10 +39,18 @@ export function Testimonials() {
 
   return (
     <section className="relative overflow-hidden bg-bone">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 65% 55% at 30% 40%, rgba(180,154,106,0.10), transparent 70%), radial-gradient(ellipse 50% 50% at 75% 65%, rgba(140,115,80,0.07), transparent 65%)",
+        }}
+      />
       <div className="shell relative flex min-h-[520px] md:min-h-[540px] flex-col py-10 md:py-12">
         <div className="flex items-center justify-between gap-4 text-smoke">
           <div className="flex items-center gap-4">
-            <span className="label-sm tabular-nums">§ 07</span>
+            <span className="label-sm tabular-nums">07</span>
             <span className="h-px w-10 bg-line-dark" aria-hidden />
             <span className="label-sm">Client Voices</span>
           </div>

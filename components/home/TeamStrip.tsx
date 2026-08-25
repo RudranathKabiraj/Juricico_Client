@@ -54,12 +54,20 @@ export function Portrait({
 
 export function TeamStrip() {
   return (
-    <section className="bg-coal">
+    <section className="relative overflow-hidden bg-ink">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 60% 50% at 20% 55%, rgba(180,154,106,0.08), transparent 70%), radial-gradient(ellipse 50% 45% at 80% 35%, rgba(140,115,80,0.06), transparent 65%)",
+        }}
+      />
       <div className="shell py-8 md:py-10">
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
             <div className="flex items-center gap-4 text-fog">
-              <span className="label-sm tabular-nums">§ 06</span>
+              <span className="label-sm tabular-nums">06</span>
               <span className="h-px w-10 bg-line" aria-hidden />
               <span className="label-sm">The Partners</span>
             </div>

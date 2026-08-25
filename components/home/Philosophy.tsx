@@ -11,11 +11,18 @@ export function Philosophy() {
   const ruleWidth = useTransform(scrollYProgress, [0.1, 0.5], ["8%", "100%"]);
 
   return (
-    <section ref={ref} className="relative overflow-hidden bg-coal">
-      <div aria-hidden className="grid-bg absolute inset-0 opacity-40" />
+    <section ref={ref} className="relative overflow-hidden bg-ink">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 55% 50% at 75% 30%, rgba(180,154,106,0.09), transparent 65%), radial-gradient(ellipse 45% 55% at 15% 70%, rgba(140,115,80,0.07), transparent 60%)",
+        }}
+      />
       <div className="shell relative py-14 md:py-18 lg:py-17">
         <div className="flex items-center gap-4 text-fog">
-          <span className="label-sm tabular-nums">§ 04</span>
+          <span className="label-sm tabular-nums">04</span>
           <span className="h-px w-10 bg-line" aria-hidden />
           <span className="label-sm">Philosophy</span>
         </div>

@@ -8,12 +8,20 @@ import { Reveal, RevealItem } from "@/components/system/Reveal";
 
 export function PracticeRows({ heading = true }: { heading?: boolean }) {
   return (
-    <section className="bg-ivory text-ink">
+    <section className="relative overflow-hidden bg-ivory text-ink">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 65% 55% at 30% 40%, rgba(180,154,106,0.10), transparent 70%), radial-gradient(ellipse 50% 50% at 75% 65%, rgba(140,115,80,0.07), transparent 65%)",
+        }}
+      />
       <div className="shell py-10 md:py-12">
         {heading ? (
           <div className="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
             <div className="flex items-center gap-4 text-bronze">
-              <span className="label-sm tabular-nums">§ 03</span>
+              <span className="label-sm tabular-nums">03</span>
               <span className="h-px w-10 bg-line-dark" aria-hidden />
               <span className="label-sm">Practice Areas</span>
             </div>

@@ -7,7 +7,7 @@ export default function NotFound() {
     <section className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden bg-ink px-6 text-center">
       <div aria-hidden className="grid-bg absolute inset-0 opacity-40" />
       <div className="relative">
-        <p className="label-sm text-fog">§ 404 — Record not found</p>
+        <p className="label-sm text-fog">404 — Record not found</p>
         <h1 className="display mt-8 text-[clamp(4rem,14vw,11rem)] leading-none text-ivory">
           <AnimatedLines
             lines={[

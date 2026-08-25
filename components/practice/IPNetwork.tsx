@@ -22,7 +22,7 @@ export function IPNetwork() {
       <div className="shell grid items-center gap-16 py-24 md:py-32 lg:grid-cols-2">
         <div>
           <div className="flex items-center gap-4 text-fog">
-            <span className="label-sm tabular-nums">§ The IP Ecosystem</span>
+            <span className="label-sm tabular-nums">The IP Ecosystem</span>
             <span className="h-px w-10 bg-line" aria-hidden />
           </div>
           <h2 className="display mt-8 max-w-[12ch] text-balance text-[clamp(2.2rem,4.6vw,4rem)] text-ivory">

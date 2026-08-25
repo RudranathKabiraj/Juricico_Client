@@ -5,9 +5,17 @@ import { ArrowUpRight, Diamond } from "@/components/system/icons";
 
 export function Intro() {
   return (
-    <section className="bg-ivory text-ink">
+    <section className="relative overflow-hidden bg-ivory text-ink">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 65% 55% at 30% 40%, rgba(180,154,106,0.10), transparent 70%), radial-gradient(ellipse 50% 50% at 75% 65%, rgba(140,115,80,0.07), transparent 65%)",
+        }}
+      />
       <div className="shell py-16 md:py-24">
-        <EyebrowRow dark={false} left="§ 01 — The Firm" right="New Delhi · Est. Delhi NCR" />
+        <EyebrowRow dark={false} left="01 — The Firm" right="New Delhi · Est. Delhi NCR" />
         <div className="mt-14 grid gap-14 lg:grid-cols-[1.25fr_1fr] lg:gap-24">
           <FadeIn>
             <h2 className="display text-[clamp(2.6rem,5.6vw,5.2rem)] text-balance text-ink">

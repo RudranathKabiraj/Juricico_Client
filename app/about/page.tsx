@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Fragment } from "react";
-import { AnimatedLines, ScrollIllumination } from "@/components/system/AnimatedText";
-import { EyebrowRow, SectionHeading } from "@/components/system/SectionHeading";
+import { AboutHero } from "@/components/about/AboutHero";
+import { ScrollIllumination } from "@/components/system/AnimatedText";
+import { SectionHeading } from "@/components/system/SectionHeading";
 import { FadeIn } from "@/components/system/Reveal";
-import { Locations } from "@/components/home/Locations";
 import { CtaBanner } from "@/components/home/CtaBanner";
 import { Diamond } from "@/components/system/icons";
+import { cities } from "@/content/offices";
 
 export const metadata: Metadata = {
   title: "About the Firm",
@@ -15,32 +15,21 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
+  const row = [...cities, ...cities];
+
   return (
     <>
-      <section className="relative overflow-hidden border-b border-line bg-ink">
+      <AboutHero />
+
+      <section className="relative overflow-hidden bg-ivory text-ink">
         <div
           aria-hidden
-          className="grid-bg absolute inset-0 opacity-50"
+          className="pointer-events-none absolute inset-0"
           style={{
-            maskImage: "linear-gradient(to bottom, black, transparent)",
-            WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
+            background:
+              "radial-gradient(ellipse 65% 55% at 30% 40%, rgba(180,154,106,0.10), transparent 70%), radial-gradient(ellipse 50% 50% at 75% 65%, rgba(140,115,80,0.07), transparent 65%)",
           }}
         />
-        <div className="shell relative pb-20 pt-36 md:pb-28 md:pt-44">
-          <EyebrowRow left="About" right="Juridico Consultancy & Partners" />
-          <h1 className="display mt-12 max-w-[25ch] text-balance text-[clamp(2.8rem,7.5vw,6.5rem)] text-ivory">
-            <AnimatedLines
-              lines={[
-                <Fragment key="line-1">
-                  Your legal <em className="italic text-gold">partner.</em>
-                </Fragment>,
-              ]}
-            />
-          </h1>
-        </div>
-      </section>
-
-      <section className="bg-ivory text-ink">
         <div className="shell py-24 md:py-32">
           <SectionHeading index="01" eyebrow="The Firm" dark={false} />
           <div className="mt-14 grid gap-12 lg:grid-cols-3">
@@ -73,7 +62,40 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <Locations />
+      <section className="relative overflow-hidden bg-ivory text-ink pb-12 md:pb-16">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 65% 55% at 30% 40%, rgba(180,154,106,0.10), transparent 70%), radial-gradient(ellipse 50% 50% at 75% 65%, rgba(140,115,80,0.07), transparent 65%)",
+          }}
+        />
+        <div className="shell pt-24 md:pt-32">
+          <SectionHeading index="02" eyebrow="Presence" dark={false} />
+          <h2 className="display mt-4 max-w-[20ch] text-balance text-[clamp(2rem,4vw,3.5rem)] text-ink">
+            Serving eight major cities <span className="italic text-bronze">across India.</span>
+          </h2>
+        </div>
+
+        <FadeIn className="marquee-hover mt-10 border-y border-line-dark">
+          <div
+            className="marquee-track flex w-max items-center animate-marquee py-6 md:py-8"
+            aria-label="Cities where Juridico operates"
+          >
+            {row.map((c, i) => (
+              <span key={i} aria-hidden={i >= cities.length} className="flex items-center">
+                <span
+                  className="display whitespace-nowrap px-6 text-[clamp(1.8rem,4vw,3.5rem)] uppercase tracking-[0.02em] text-ink/90 transition-colors duration-500 hover:text-bronze md:px-10"
+                >
+                  {c.name}
+                </span>
+                <span aria-hidden className="inline-block h-1.5 w-1.5 rotate-45 bg-bronze/70" />
+              </span>
+            ))}
+          </div>
+        </FadeIn>
+      </section>
       <CtaBanner />
     </>
   );

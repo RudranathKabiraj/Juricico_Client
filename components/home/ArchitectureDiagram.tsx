@@ -54,9 +54,17 @@ export function ArchitectureDiagram() {
   const drawn = !armed || shown;
 
   return (
-    <section className="bg-bone">
+    <section className="relative overflow-hidden bg-bone">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 65% 55% at 30% 40%, rgba(180,154,106,0.10), transparent 70%), radial-gradient(ellipse 50% 50% at 75% 65%, rgba(140,115,80,0.07), transparent 65%)",
+        }}
+      />
       <div className="shell py-10 md:py-12">
-        <EyebrowRow dark={false} left="§ 05 — Why Juridico" right="The architecture of counsel" />
+        <EyebrowRow dark={false} left="05 — Why Juridico" right="The architecture of counsel" />
 
         <div className="mt-8 grid items-center gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-10">
           <FadeIn className="order-2 lg:order-1">
