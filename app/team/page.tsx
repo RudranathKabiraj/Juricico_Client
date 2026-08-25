@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
 import { team } from "@/content/team";
-import { AnimatedLines } from "@/components/system/AnimatedText";
-import { EyebrowRow } from "@/components/system/SectionHeading";
 import { FadeIn } from "@/components/system/Reveal";
 import { Portrait } from "@/components/home/TeamStrip";
 import { CtaBanner } from "@/components/home/CtaBanner";
 import { ArrowUpRight, Diamond } from "@/components/system/icons";
+import { TeamHero } from "@/components/team/TeamHero";
 
 export const metadata: Metadata = {
   title: "Team",
@@ -18,45 +17,7 @@ export const metadata: Metadata = {
 export default function TeamPage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-line bg-ink">
-        <div
-          aria-hidden
-          className="grid-bg absolute inset-0 opacity-50"
-          style={{
-            maskImage: "linear-gradient(to bottom, black, transparent)",
-            WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
-          }}
-        />
-        <div className="shell relative pb-20 pt-36 md:pb-28 md:pt-44">
-          <EyebrowRow left="Team" right="Counsel & Counselors" />
-          <h1 className="display mt-12 max-w-[16ch] text-balance text-[clamp(2.8rem,7vw,6.25rem)] text-ivory">
-            <AnimatedLines
-              lines={[
-                <Fragment key="line-1">People behind</Fragment>,
-                <Fragment key="line-2">
-                  the <em className="italic text-gold">counsel.</em>
-                </Fragment>,
-              ]}
-            />
-          </h1>
-          <FadeIn delay={0.2}>
-            <p className="mt-10 max-w-3xl text-[15px] leading-relaxed text-bone/75">
-              This firm is managed by highly qualified, highly skilled and trained legal professionals who have
-              acquired their legal degrees from eminent law schools in India, backed by exposures and experiences in
-              both Indian and international environments. The partners are a group of young, committed and extremely
-              dedicated attorneys reputed for excellent knowledge and experience in their fields of practice.
-            </p>
-          </FadeIn>
-
-          <nav aria-label="Team members" className="mt-12 flex flex-wrap gap-x-8 gap-y-3">
-            {team.map((m) => (
-              <a key={m.slug} href={`#${m.slug}`} className="label-sm link-line text-fog hover:text-gold transition-colors">
-                {m.name}
-              </a>
-            ))}
-          </nav>
-        </div>
-      </section>
+      <TeamHero teamMembers={team} />
 
       <section className="bg-coal">
         <div className="shell py-24 md:py-32">

@@ -23,13 +23,13 @@ export function AboutHero() {
         style={reduceMotion ? undefined : { scale }}
       >
         <Image
-          src="/hero-columns-dusk.jpg"
+          src="/about-boardroom.jpg"
           alt=""
           fill
           preload
           sizes="100vw"
           quality={82}
-          className="pointer-events-none select-none object-cover"
+          className="pointer-events-none select-none object-cover brightness-[0.55]"
           style={{ objectPosition: "50% 38%" }}
         />
       </motion.div>
@@ -38,7 +38,7 @@ export function AboutHero() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 46% 40% at 24% 64%, rgb(180 154 106 / 0.10), transparent 70%), linear-gradient(to bottom, rgb(11 11 10 / 0.80), rgb(11 11 10 / 0.42) 46%, rgb(11 11 10 / 0.94) 100%)",
+            "radial-gradient(ellipse 46% 40% at 24% 64%, rgb(180 154 106 / 0.10), transparent 70%), linear-gradient(to bottom, rgb(11 11 10 / 0.88), rgb(11 11 10 / 0.55) 46%, rgb(11 11 10 / 0.96) 100%)",
         }}
       />
       <div className="shell relative pb-20 pt-36 md:pb-28 md:pt-44">

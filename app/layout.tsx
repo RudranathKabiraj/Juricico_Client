@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { Preloader } from "@/components/system/Preloader";
 import { SmoothScroll } from "@/components/system/SmoothScroll";
+import { DisclaimerModal } from "@/components/system/DisclaimerModal";
 import { ScrollProgress } from "@/components/system/ScrollProgress";
 import { site } from "@/content/site";
 import { cities } from "@/content/offices";
@@ -101,6 +102,7 @@ export default function Layout({ children }: LayoutProps<"/">) {
         </a>
         <Preloader />
         <SmoothScroll />
+        <DisclaimerModal />
         <ScrollProgress />
         <Navbar />
         <main id="main">{children}</main>

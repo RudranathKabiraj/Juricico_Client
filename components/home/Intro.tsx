@@ -19,29 +19,30 @@ export function Intro() {
         <div className="mt-14 grid gap-14 lg:grid-cols-[1.25fr_1fr] lg:gap-24">
           <FadeIn>
             <h2 className="display text-[clamp(2.6rem,5.6vw,5.2rem)] text-balance text-ink">
-              Legal counsel for{" "}
-              <span className="italic text-bronze">complex realities.</span>
+              Your <span className="italic text-bronze">Legal</span> Partner.
             </h2>
             <div className="mt-10 flex items-center gap-3">
               <Diamond />
-              <p className="label-sm text-smoke">One-stop solution — legal, corporate &amp; management</p>
+              <p className="label-sm text-smoke">New Delhi · Est. Delhi NCR</p>
             </div>
           </FadeIn>
 
           <FadeIn delay={0.12} className="flex flex-col justify-between gap-10">
             <div className="space-y-6 text-[15.5px] leading-relaxed text-ink/75">
               <p className="border-l-2 border-gold pl-6 text-ink first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-6xl first-letter:leading-[0.8] first-letter:text-bronze">
-                Juridico is a multifaceted law firm providing services in corporate, commercial and legal matters,
-                dedicated to providing the highest quality of service to its clients.
+                Juridico is a multifaceted law firm providing services in corporate, commercial and legal matters
+                and is dedicated to provide the highest quality services to its clients.
               </p>
               <p>
-                We believe in closely understanding the problems of our clients and solving them with a unique
-                combination of legal and practical skills — a vision to be the one-stop solution to every legal,
-                corporate and management problem our clients may encounter in achieving their business goals.
+                Juridico believes in closely understanding the problems of its clients and solving them with a unique
+                combination of legal and practical skills of its teams. Our vision is to be a &ldquo;one-stop solution to every
+                legal, corporate and management problem&rdquo; that its clients may encounter in achieving their business
+                goals and objectives.
               </p>
               <p>
-                Our dedicated team of professionals from various fields delivers best-in-class, hassle-free services
-                with an innovation-at-work approach.
+                Juridico have a dedicated team of professionals from various fields that have attained highest quality
+                of expertise in delivering best solution and hassle free services to its clientele. We always try to
+                use innovation at work approach in our services to provide one stop solutions to our clients.
               </p>
             </div>
             <Link

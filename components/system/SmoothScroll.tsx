@@ -17,7 +17,47 @@ export function SmoothScroll() {
       touchMultiplier: 1,
     });
 
-    return () => lenis.destroy();
+    (window as any).lenis = lenis;
+
+    // Observe body resizing to keep scroll height in sync (fixes lags/clamping on dynamic pages like Team)
+    const resizeObserver = new ResizeObserver(() => {
+      lenis.resize();
+    });
+    resizeObserver.observe(document.body);
+
+    // Global listener for smooth scrolling to anchor links
+    const handleGlobalClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      const anchor = target.closest("a");
+      if (anchor && anchor.hash && anchor.origin === window.location.origin) {
+        if (anchor.pathname === window.location.pathname) {
+          const element = document.querySelector(anchor.hash);
+          if (element) {
+            e.preventDefault();
+            lenis.scrollTo(element, { offset: -100, duration: 1.2 });
+            window.history.pushState(null, "", anchor.hash);
+          }
+        }
+      }
+    };
+    window.addEventListener("click", handleGlobalClick);
+
+    // Handle initial hash link on load (e.g. navigating from home page to /team#partner-slug)
+    if (window.location.hash) {
+      setTimeout(() => {
+        const target = document.querySelector(window.location.hash);
+        if (target) {
+          lenis.scrollTo(target, { offset: -100, duration: 1.2 });
+        }
+      }, 400);
+    }
+
+    return () => {
+      lenis.destroy();
+      resizeObserver.disconnect();
+      window.removeEventListener("click", handleGlobalClick);
+      delete (window as any).lenis;
+    };
   }, []);
 
   return null;

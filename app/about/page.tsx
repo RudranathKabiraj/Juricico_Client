@@ -48,7 +48,15 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-coal">
+      <section className="relative overflow-hidden bg-ink">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 55% 50% at 75% 30%, rgba(180,154,106,0.09), transparent 65%), radial-gradient(ellipse 45% 55% at 15% 70%, rgba(140,115,80,0.07), transparent 60%)",
+          }}
+        />
         <div className="shell py-24 md:py-32">
           <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
             <p className="label-sm flex items-center gap-3 text-gold">
