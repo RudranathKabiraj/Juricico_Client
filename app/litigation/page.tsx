@@ -4,7 +4,7 @@ import { PracticeHero } from "@/components/practice/PracticeHero";
 import { ServiceIndex } from "@/components/practice/ServiceIndex";
 import { CtaBanner } from "@/components/home/CtaBanner";
 import { FadeIn } from "@/components/system/Reveal";
-import { Diamond, JLogo } from "@/components/system/icons";
+import { Diamond } from "@/components/system/icons";
 
 export const metadata: Metadata = {
   title: "Litigation",
@@ -26,8 +26,6 @@ export default function LitigationPage() {
       <section className="bg-ivory text-ink">
         <div className="shell py-24 md:py-32">
           <div className="flex items-center gap-4 text-bronze">
-            <span className="label-sm tabular-nums">02</span>
-            <span className="h-px w-10 bg-line-dark" aria-hidden />
             <span className="label-sm">Litigation Drafting</span>
           </div>
 
