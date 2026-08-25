@@ -6,27 +6,27 @@ export function Locations() {
   const row = [...cities, ...cities];
 
   return (
-    <section className="relative overflow-hidden bg-ink pb-16 md:pb-24">
-      <div className="shell pt-16 md:pt-24">
+    <section className="relative overflow-hidden bg-ink pb-12 md:pb-16">
+      <div className="shell pt-12 md:pt-16">
         <SectionHeading index="02" eyebrow="Presence" />
-        <h2 className="display text-[clamp(2.4rem,5.2vw,4.75rem)] max-w-[16ch] text-balance mt-6 text-ivory">
+        <h2 className="display text-[clamp(2rem,4vw,3.5rem)] max-w-[20ch] text-balance mt-4 text-ivory">
           Serving eight major cities <span className="italic text-gold">across India.</span>
         </h2>
       </div>
 
-      <FadeIn className="marquee-hover mt-16 border-y border-line">
+      <FadeIn className="marquee-hover mt-10 border-y border-line">
         <div
-          className="marquee-track flex w-max items-center animate-marquee py-10 md:py-14"
+          className="marquee-track flex w-max items-center animate-marquee py-6 md:py-8"
           aria-label="Cities where Juridico operates"
         >
           {row.map((c, i) => (
             <span key={i} aria-hidden={i >= cities.length} className="flex items-center">
               <span
-                className="display whitespace-nowrap px-8 text-[clamp(2.6rem,7vw,6.5rem)] uppercase tracking-[0.02em] text-ivory/90 transition-colors duration-500 hover:text-gold md:px-14"
+                className="display whitespace-nowrap px-6 text-[clamp(1.8rem,4vw,3.5rem)] uppercase tracking-[0.02em] text-ivory/90 transition-colors duration-500 hover:text-gold md:px-10"
               >
                 {c.name}
               </span>
-              <span aria-hidden className="inline-block h-2 w-2 rotate-45 bg-gold/70" />
+              <span aria-hidden className="inline-block h-1.5 w-1.5 rotate-45 bg-gold/70" />
             </span>
           ))}
         </div>
