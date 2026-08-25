@@ -4,7 +4,7 @@ import { PracticeHero } from "@/components/practice/PracticeHero";
 import { ServiceIndex } from "@/components/practice/ServiceIndex";
 import { CtaBanner } from "@/components/home/CtaBanner";
 import { FadeIn } from "@/components/system/Reveal";
-import { Diamond } from "@/components/system/icons";
+import { Diamond, JLogo } from "@/components/system/icons";
 
 export const metadata: Metadata = {
   title: "Litigation",
@@ -26,20 +26,19 @@ export default function LitigationPage() {
       <section className="bg-ivory text-ink">
         <div className="shell py-24 md:py-32">
           <div className="flex items-center gap-4 text-bronze">
-            <span className="label-sm tabular-nums">§ {drafting.title}</span>
+            <span className="flex items-center gap-1.5 label-sm tabular-nums">
+              <JLogo dark={false} />
+              <span>02</span>
+            </span>
             <span className="h-px w-10 bg-line-dark" aria-hidden />
-            <span className="label-sm">{drafting.items.length} instruments</span>
+            <span className="label-sm">Litigation Drafting</span>
           </div>
 
           <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20">
             <FadeIn>
               <h2 className="display max-w-[12ch] text-balance text-[clamp(2rem,4vw,3.4rem)] text-ink">
-                Drafting, executed with care.
+                Litigation Drafting
               </h2>
-              <p className="mt-6 max-w-sm text-[14px] leading-relaxed text-ink/70">
-                Agreements, deeds, bonds and settlements — prepared with an eye for detail so there are no surprise
-                elements when they matter most.
-              </p>
             </FadeIn>
 
             <ol className="grid gap-x-12 sm:grid-cols-2">

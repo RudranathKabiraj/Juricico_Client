@@ -27,13 +27,12 @@ export default function AboutPage() {
           }}
         />
         <div className="shell relative pb-20 pt-36 md:pb-28 md:pt-44">
-          <EyebrowRow left="About" right="Your Legal Partner" />
-          <h1 className="display mt-12 max-w-[15ch] text-balance text-[clamp(2.8rem,7.5vw,6.5rem)] text-ivory">
+          <EyebrowRow left="About" right="Juridico Consultancy & Partners" />
+          <h1 className="display mt-12 max-w-[25ch] text-balance text-[clamp(2.8rem,7.5vw,6.5rem)] text-ivory">
             <AnimatedLines
               lines={[
-                <Fragment key="line-1">We look at the law</Fragment>,
-                <Fragment key="line-2">
-                  <em className="italic text-gold">differently.</em>
+                <Fragment key="line-1">
+                  Your legal <em className="italic text-gold">partner.</em>
                 </Fragment>,
               ]}
             />
@@ -43,7 +42,7 @@ export default function AboutPage() {
 
       <section className="bg-ivory text-ink">
         <div className="shell py-24 md:py-32">
-          <SectionHeading index="01" eyebrow="The Firm" dark={false} title="A multifaceted law firm." />
+          <SectionHeading index="01" eyebrow="The Firm" dark={false} />
           <div className="mt-14 grid gap-12 lg:grid-cols-3">
             {[
               "Juridico is a multifaceted law firm providing services in corporate, commercial and legal matters and is dedicated to provide the highest quality services to its clients. Juridico believes in closely understanding the problems of its clients and solving them with a unique combination of legal and practical skills of its teams. Our vision is to be a one-stop solution to every legal, corporate and management problem that its clients may encounter in achieving their business goals and objectives.",
