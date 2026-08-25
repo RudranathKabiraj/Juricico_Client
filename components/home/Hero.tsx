@@ -1,20 +1,38 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
+import { useRef } from "react";
+import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
 import { ArrowDownLeft, ArrowUpRight, Diamond } from "@/components/system/icons";
 
 export function Hero() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end start"],
+  });
+
+  const reduceMotion = useReducedMotion();
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.3]);
+
   return (
-    <section className="relative flex min-h-svh flex-col overflow-hidden bg-ink">
-      <Image
-        src="/hero-columns-dusk.jpg"
-        alt=""
-        fill
-        preload
-        sizes="100vw"
-        quality={82}
-        className="pointer-events-none select-none object-cover"
-        style={{ objectPosition: "50% 38%" }}
-      />
+    <section ref={containerRef} className="relative flex min-h-svh flex-col overflow-hidden bg-ink">
+      <motion.div
+        className="absolute inset-0"
+        style={reduceMotion ? undefined : { scale }}
+      >
+        <Image
+          src="/hero-columns-dusk.jpg"
+          alt=""
+          fill
+          preload
+          sizes="100vw"
+          quality={82}
+          className="pointer-events-none select-none object-cover"
+          style={{ objectPosition: "50% 38%" }}
+        />
+      </motion.div>
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
