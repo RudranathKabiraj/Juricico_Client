@@ -54,16 +54,16 @@ export function ArchitectureDiagram() {
   const drawn = !armed || shown;
 
   return (
-    <section className="bg-ink">
+    <section className="bg-bone">
       <div className="shell py-10 md:py-12">
-        <EyebrowRow left="§ 05 — Why Juridico" right="The architecture of counsel" />
+        <EyebrowRow dark={false} left="§ 05 — Why Juridico" right="The architecture of counsel" />
 
         <div className="mt-8 grid items-center gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-10">
           <FadeIn className="order-2 lg:order-1">
             <div ref={svgRef} className="relative mx-auto aspect-square w-full max-w-[480px]">
               <svg viewBox="0 0 500 500" className="h-full w-full" role="img" aria-label="Diagram: Juridico at the center of legal, business, technology, compliance and strategy">
-                <circle cx={CX} cy={CY} r={R} fill="none" stroke="rgb(243 239 231 / 0.12)" strokeDasharray="2 7" />
-                <circle cx={CX} cy={CY} r={R + 52} fill="none" stroke="rgb(243 239 231 / 0.05)" />
+                <circle cx={CX} cy={CY} r={R} fill="none" stroke="rgb(11 11 10 / 0.12)" strokeDasharray="2 7" />
+                <circle cx={CX} cy={CY} r={R + 52} fill="none" stroke="rgb(11 11 10 / 0.05)" />
 
                 {NODES.map((n) => {
                   const p = nodePos(n.angle);
@@ -74,7 +74,7 @@ export function ArchitectureDiagram() {
                       y1={CY}
                       x2={p.x}
                       y2={p.y}
-                      stroke="#b49a6a"
+                      stroke="#8c7350"
                       strokeWidth="1"
                       initial={false}
                       animate={{ pathLength: drawn ? 1 : 0, opacity: drawn ? 0.65 : 0 }}
@@ -88,7 +88,7 @@ export function ArchitectureDiagram() {
                   cy={CY}
                   r="64"
                   fill="#131210"
-                  stroke="#b49a6a"
+                  stroke="#8c7350"
                   initial={false}
                   animate={{ scale: drawn ? 1 : 0.6, opacity: drawn ? 1 : 0 }}
                   transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
@@ -107,7 +107,7 @@ export function ArchitectureDiagram() {
                       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: armed && inView ? 0.55 + i * 0.09 : 0 }}
                       style={{ transformOrigin: `${p.x}px ${p.y}px` }}
                     >
-                      <circle cx={p.x} cy={p.y} r="46" fill="#0b0b0a" stroke="rgb(180 154 106 / 0.5)" />
+                      <circle cx={p.x} cy={p.y} r="46" fill="#0b0b0a" stroke="rgb(140 115 80 / 0.5)" />
                       <text
                         x={p.x}
                         y={p.y + 4}
@@ -127,18 +127,18 @@ export function ArchitectureDiagram() {
           </FadeIn>
 
           <div className="order-1 lg:order-2">
-            <h2 className="display max-w-[14ch] text-balance text-[clamp(2.2rem,4.6vw,4rem)] text-ivory">
-              One firm. <span className="italic text-gold">Every dimension</span> of the matter.
+            <h2 className="display max-w-[14ch] text-balance text-[clamp(2.2rem,4.6vw,4rem)] text-ink">
+              One firm. <span className="italic text-bronze">Every dimension</span> of the matter.
             </h2>
-            <ul className="mt-5 space-y-0 border-t border-line">
+            <ul className="mt-5 space-y-0 border-t border-line-dark">
               {PILLARS.map((pillar, i) => (
                 <li key={pillar.title}>
                   <FadeIn delay={i * 0.08} y={20}>
-                    <div className="flex gap-6 border-b border-line py-3 md:py-4">
-                      <span className="label-sm shrink-0 pt-1 tabular-nums text-gold">0{i + 1}</span>
+                    <div className="flex gap-6 border-b border-line-dark py-3 md:py-4">
+                      <span className="label-sm shrink-0 pt-1 tabular-nums text-bronze">0{i + 1}</span>
                       <div>
-                        <h3 className="text-[16.5px] font-semibold tracking-wide text-ivory">{pillar.title}</h3>
-                        <p className="mt-1.5 max-w-md text-[13.5px] leading-relaxed text-fog">{pillar.copy}</p>
+                        <h3 className="text-[16.5px] font-semibold tracking-wide text-ink">{pillar.title}</h3>
+                        <p className="mt-1.5 max-w-md text-[13.5px] leading-relaxed text-smoke">{pillar.copy}</p>
                       </div>
                     </div>
                   </FadeIn>

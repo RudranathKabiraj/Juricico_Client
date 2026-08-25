@@ -38,22 +38,15 @@ export function Testimonials() {
   const t = testimonials[index];
 
   return (
-    <section className="relative overflow-hidden bg-coal">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background: "radial-gradient(ellipse 70% 55% at 50% 45%, rgb(180 154 106 / 0.07), transparent 65%)",
-        }}
-      />
+    <section className="relative overflow-hidden bg-bone">
       <div className="shell relative flex min-h-[520px] md:min-h-[540px] flex-col py-10 md:py-12">
-        <div className="flex items-center justify-between gap-4 text-fog">
+        <div className="flex items-center justify-between gap-4 text-smoke">
           <div className="flex items-center gap-4">
             <span className="label-sm tabular-nums">§ 07</span>
-            <span className="h-px w-10 bg-line" aria-hidden />
+            <span className="h-px w-10 bg-line-dark" aria-hidden />
             <span className="label-sm">Client Voices</span>
           </div>
-          <span className="label-sm tabular-nums text-fog" aria-live="polite">
+          <span className="label-sm tabular-nums text-smoke" aria-live="polite">
             {String(index + 1).padStart(2, "0")} / {String(testimonials.length).padStart(2, "0")}
           </span>
         </div>
@@ -61,7 +54,7 @@ export function Testimonials() {
         <div className="relative mt-10 flex flex-1 items-start md:mt-12 min-h-[300px] sm:min-h-[280px] md:min-h-[400px]">
           <span
             aria-hidden
-            className="pointer-events-none absolute -left-2 -top-8 select-none font-display text-[7rem] italic leading-none text-gold/15 md:-top-12 md:text-[9rem]"
+            className="pointer-events-none absolute -left-2 -top-8 select-none font-display text-[7rem] italic leading-none text-bronze/20 md:-top-12 md:text-[9rem]"
           >
             &ldquo;
           </span>
@@ -76,26 +69,26 @@ export function Testimonials() {
               transition={{ duration: 0.55, ease: EASE }}
               className="relative z-10 max-w-4xl"
             >
-              <blockquote className="display text-[clamp(1.5rem,3.4vw,2.6rem)] font-normal leading-[1.25] text-balance text-ivory">
+              <blockquote className="display text-[clamp(1.5rem,3.4vw,2.6rem)] font-normal leading-[1.25] text-balance text-ink">
                 {t.quote}
               </blockquote>
               <figcaption className="mt-8 flex items-center gap-5">
-                <span aria-hidden className="h-px w-12 bg-gold" />
+                <span aria-hidden className="h-px w-12 bg-bronze" />
                 <div>
-                  <p className="text-[15px] font-semibold tracking-wide text-gold">{t.name}</p>
-                  <p className="label-sm mt-1.5 text-fog">{t.role}</p>
+                  <p className="text-[15px] font-semibold tracking-wide text-bronze">{t.name}</p>
+                  <p className="label-sm mt-1.5 text-smoke">{t.role}</p>
                 </div>
               </figcaption>
             </motion.figure>
           </AnimatePresence>
         </div>
 
-        <div className="relative z-20 mt-10 flex items-center gap-3 border-t border-line pt-6">
+        <div className="relative z-20 mt-10 flex items-center gap-3 border-t border-line-dark pt-6">
           <button
             type="button"
             onClick={() => paginate(-1)}
             aria-label="Previous testimonial"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-line-strong text-bone transition-colors duration-300 hover:border-gold hover:text-gold"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-line-dark-strong text-ink transition-colors duration-300 hover:border-bronze hover:text-bronze"
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.5}>
               <path d="M19 12H5m6-6-6 6 6 6" strokeLinecap="square" />
@@ -105,7 +98,7 @@ export function Testimonials() {
             type="button"
             onClick={() => paginate(1)}
             aria-label="Next testimonial"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-line-strong text-bone transition-colors duration-300 hover:border-gold hover:text-gold"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-line-dark-strong text-ink transition-colors duration-300 hover:border-bronze hover:text-bronze"
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.5}>
               <path d="M5 12h14m-6-6 6 6-6 6" strokeLinecap="square" />
@@ -120,8 +113,8 @@ export function Testimonials() {
                   type="button"
                   aria-label={`Go to testimonial ${i + 1}`}
                   onClick={() => setIndex([i, i > index ? 1 : -1])}
-                  className={`relative h-1.5 w-8 overflow-hidden rounded-full bg-line-strong transition-all duration-300 ${
-                    isActive ? "shadow-[0_0_6px_rgba(180,154,106,0.65)] bg-fog/20" : "hover:bg-fog/30"
+                  className={`relative h-1.5 w-8 overflow-hidden rounded-full bg-line-dark-strong transition-all duration-300 ${
+                    isActive ? "shadow-[0_0_6px_rgba(140,115,80,0.65)] bg-fog/30" : "hover:bg-fog/40"
                   }`}
                 >
                   <div
@@ -129,7 +122,7 @@ export function Testimonials() {
                       width: `${isActive ? progress : 0}%`,
                       transition: isActive ? "width 8s linear" : "none",
                     }}
-                    className="absolute inset-y-0 left-0 bg-gold"
+                    className="absolute inset-y-0 left-0 bg-bronze"
                   />
                 </button>
               );
