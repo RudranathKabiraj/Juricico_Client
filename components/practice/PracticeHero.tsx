@@ -1,4 +1,8 @@
+"use client";
+
+import { useRef } from "react";
 import Image from "next/image";
+import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
 import { EyebrowRow } from "@/components/system/SectionHeading";
 import { AnimatedLines } from "@/components/system/AnimatedText";
 import { FadeIn } from "@/components/system/Reveal";
@@ -14,20 +18,34 @@ export function PracticeHero({
   intro?: string[];
   image?: string;
 }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end start"],
+  });
+
+  const reduceMotion = useReducedMotion();
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.2]);
+
   return (
-    <section className="relative overflow-hidden border-b border-line bg-ink">
+    <section ref={containerRef} className="relative overflow-hidden border-b border-line bg-ink">
       {image ? (
         <>
-          <Image
-            src={image}
-            alt=""
-            fill
-            preload
-            sizes="100vw"
-            quality={75}
-            className="pointer-events-none select-none object-cover opacity-40"
-            style={{ objectPosition: "50% 45%" }}
-          />
+          <motion.div
+            className="absolute inset-0"
+            style={reduceMotion ? undefined : { scale }}
+          >
+            <Image
+              src={image}
+              alt=""
+              fill
+              preload
+              sizes="100vw"
+              quality={75}
+              className="pointer-events-none select-none object-cover opacity-40"
+              style={{ objectPosition: "50% 45%" }}
+            />
+          </motion.div>
           <div
             aria-hidden
             className="absolute inset-0"

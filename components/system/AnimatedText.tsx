@@ -51,9 +51,9 @@ export function AnimatedLines({
   }
 
   return (
-    <span ref={ref} className={`block overflow-hidden ${className ?? ""}`}>
+    <span ref={ref} className={`block ${className ?? ""}`}>
       {lines.map((line, i) => (
-        <span key={i} className="block overflow-hidden pb-[0.08em] -mb-[0.08em]">
+        <span key={i} className="block overflow-hidden pb-[0.18em] -mb-[0.18em]">
           <motion.span
             className={`block will-change-transform ${lineClassName ?? ""}`}
             initial={{ y: "110%" }}
