@@ -13,27 +13,27 @@ export function Philosophy() {
   return (
     <section ref={ref} className="relative overflow-hidden bg-coal">
       <div aria-hidden className="grid-bg absolute inset-0 opacity-40" />
-      <div className="shell relative py-20 md:py-28">
+      <div className="shell relative py-14 md:py-18 lg:py-17">
         <div className="flex items-center gap-4 text-fog">
           <span className="label-sm tabular-nums">§ 04</span>
           <span className="h-px w-10 bg-line" aria-hidden />
           <span className="label-sm">Philosophy</span>
         </div>
 
-        <div className="mt-14 max-w-5xl">
+        <div className="mt-10 max-w-4xl">
           <ScrollIllumination
-            className="display text-[clamp(2rem,4.6vw,4.25rem)] leading-[1.12] text-balance"
+            className="display text-[clamp(2rem,4vw,3.5rem)] leading-[1.12] text-balance"
             text="We look at the law differently — closely understanding the problems of our clients and solving them with a unique combination of legal skill and practical execution."
           />
         </div>
 
         <motion.div
           aria-hidden
-          className="mt-16 h-px bg-line-strong"
+          className="mt-11 h-px bg-line-strong"
           style={reduce ? undefined : { width: ruleWidth }}
         />
 
-        <div className="mt-12 grid gap-10 text-[15px] leading-relaxed text-bone/70 md:grid-cols-2 lg:gap-20">
+        <div className="mt-10 grid gap-8 text-[15px] leading-relaxed text-bone/70 md:grid-cols-2 lg:gap-16">
           <p>
             Juridico understands the issues faced by corporate decision makers because many of our lawyers have held
             key in-house positions across various corporates and transnational organisations.

@@ -31,11 +31,13 @@
   }
 
   @keyframes pulse-dot {
+
     0%,
     100% {
       opacity: 1;
       transform: scale(1);
     }
+
     50% {
       opacity: 0.35;
       transform: scale(0.72);
@@ -54,9 +56,11 @@
   html.lenis body {
     height: auto;
   }
+
   .lenis.lenis-smooth {
     scroll-behavior: auto !important;
   }
+
   .lenis.lenis-stopped {
     overflow: hidden;
   }
@@ -91,14 +95,17 @@
   ::-webkit-scrollbar {
     width: 10px;
   }
+
   ::-webkit-scrollbar-track {
     background: var(--color-ink);
   }
+
   ::-webkit-scrollbar-thumb {
     background: var(--color-soot);
     border-radius: 999px;
     border: 2px solid var(--color-ink);
   }
+
   ::-webkit-scrollbar-thumb:hover {
     background: var(--color-bronze);
   }
@@ -117,6 +124,7 @@
     html {
       scroll-behavior: auto;
     }
+
     *,
     *::before,
     *::after {
@@ -147,6 +155,7 @@
   .link-line {
     position: relative;
   }
+
   .link-line::after {
     content: "";
     position: absolute;
@@ -159,6 +168,7 @@
     transform-origin: right;
     transition: transform 0.45s var(--ease-precise);
   }
+
   .link-line:hover::after,
   .link-line[aria-current="page"]::after,
   .link-line:focus-visible::after {
@@ -173,21 +183,27 @@
   .btn-ghost-dark {
     @apply relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full px-7 py-4 text-[12px] font-semibold uppercase tracking-[0.18em] transition-colors duration-500;
   }
+
   .btn-solid {
     @apply bg-ivory text-ink hover:bg-gold;
   }
+
   .btn-gold {
     @apply bg-gold text-ink hover:bg-ivory;
   }
+
   .btn-ghost {
     @apply border border-line-strong text-ivory hover:border-gold hover:text-gold;
   }
+
   .btn-ghost-dark {
     @apply border border-line-dark-strong text-ink hover:border-bronze hover:text-bronze;
   }
+
   .btn .btn-arrow {
     transition: transform 0.5s var(--ease-precise);
   }
+
   .btn:hover .btn-arrow {
     transform: translateX(6px);
   }
@@ -196,12 +212,15 @@
     @apply w-full rounded-none border-0 border-b border-line bg-transparent px-0 py-4 text-[15px] text-ivory placeholder:text-smoke focus:border-gold focus:outline-none focus:ring-0 transition-colors duration-300;
     color-scheme: dark;
   }
+
   .field-label {
     @apply mb-1 block font-sans text-[10px] font-medium uppercase leading-none tracking-[0.28em] text-fog;
   }
+
   .field-error {
     @apply mt-2 text-[12px] text-[#d98f6a];
   }
+
   select.field option {
     background: var(--color-coal);
     color: var(--color-ivory);
@@ -213,6 +232,7 @@
       linear-gradient(to bottom, rgb(243 239 231 / 0.05) 1px, transparent 1px);
     background-size: 88px 88px;
   }
+
   .grid-bg-dark {
     background-image:
       linear-gradient(to right, rgb(11 11 10 / 0.05) 1px, transparent 1px),
@@ -233,10 +253,12 @@
     transform: translateY(110%);
     animation: line-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
+
   .rise {
     opacity: 0;
     animation: rise-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
+
   .rise-down {
     animation: rise-down 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
@@ -246,9 +268,11 @@
   html.pre-loading .rise-down {
     animation-delay: 4s !important;
   }
+
   .page-enter {
     animation: page-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
+
   .cue-line {
     transform-origin: top;
     animation: cue-pulse 2.6s ease-in-out infinite;
@@ -260,29 +284,35 @@
     transform: translateY(0);
   }
 }
+
 @keyframes rise-in {
   to {
     opacity: 1;
     transform: none;
   }
 }
+
 @keyframes rise-down {
   from {
     transform: translateY(-80px);
     opacity: 0;
   }
 }
+
 @keyframes page-in {
   from {
     opacity: 0;
     transform: translateY(18px);
   }
 }
+
 @keyframes cue-pulse {
+
   0%,
   100% {
     transform: scaleY(1);
   }
+
   50% {
     transform: scaleY(0.2);
   }
@@ -291,21 +321,25 @@
 .pre-fade {
   animation: pre-fade 0.25s ease-out both;
 }
+
 .pre-bar {
   transform-origin: left;
   animation: pre-grow 0.24s ease-out both;
 }
+
 .pre-autohide {
   animation: pre-autohide 0.01s linear 5s forwards;
 }
 
 /* Mobile / touch: CSS-only curtain lift — no JS wait */
 @media (pointer: coarse) {
+
   html.pre-loading .rise-line,
   html.pre-loading .rise,
   html.pre-loading .rise-down {
     animation-delay: 1.15s !important;
   }
+
   .pre-autohide {
     animation: pre-exit-up 0.55s cubic-bezier(0.76, 0, 0.24, 1) 1.05s forwards;
   }
@@ -323,18 +357,22 @@
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
 }
+
 @keyframes pre-grow {
   from {
     transform: scaleX(0);
   }
+
   to {
     transform: scaleX(1);
   }
 }
+
 @keyframes pre-autohide {
   to {
     opacity: 0;
@@ -343,26 +381,32 @@
   }
 }
 
-  @media (prefers-reduced-motion: reduce) {
-    .rise-line,
-    .rise {
-      animation: none;
-      opacity: 1;
-      transform: none;
-    }
-    html.pre-loading .rise-line,
-    html.pre-loading .rise {
-      animation-delay: 0s !important;
-    }
+@media (prefers-reduced-motion: reduce) {
+
+  .rise-line,
+  .rise {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  html.pre-loading .rise-line,
+  html.pre-loading .rise {
+    animation-delay: 0s !important;
+  }
+
   .rise-down {
     animation: none;
   }
+
   .page-enter {
     animation: none;
   }
+
   .cue-line {
     animation: none;
   }
+
   .pre-fade,
   .pre-bar {
     animation: none;

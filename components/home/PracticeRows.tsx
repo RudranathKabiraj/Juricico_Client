@@ -9,15 +9,15 @@ import { Reveal, RevealItem } from "@/components/system/Reveal";
 export function PracticeRows({ heading = true }: { heading?: boolean }) {
   return (
     <section className="bg-ivory text-ink">
-      <div className="shell py-16 md:py-24">
+      <div className="shell py-10 md:py-12">
         {heading ? (
-          <div className="mb-14 flex flex-col gap-6 md:mb-20 md:flex-row md:items-end md:justify-between">
+          <div className="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
             <div className="flex items-center gap-4 text-bronze">
               <span className="label-sm tabular-nums">§ 03</span>
               <span className="h-px w-10 bg-line-dark" aria-hidden />
               <span className="label-sm">Practice Areas</span>
             </div>
-            <h2 className="display max-w-[12ch] text-balance text-ink md:text-right text-[clamp(2.4rem,5.2vw,4.75rem)]">
+            <h2 className="display max-w-[12ch] text-balance text-ink md:text-right text-[clamp(2.1rem,3.8vw,3.3rem)]">
               The matters we <span className="italic text-bronze">handle.</span>
             </h2>
           </div>
@@ -33,7 +33,7 @@ export function PracticeRows({ heading = true }: { heading?: boolean }) {
               >
                 <Link
                   href={p.slug}
-                  className="group relative grid grid-cols-[auto_1fr_auto] items-center gap-x-5 overflow-hidden py-8 transition-colors duration-500 hover:bg-bone/60 md:grid-cols-[90px_1fr_auto_auto] md:gap-x-10 md:py-11"
+                  className="group relative grid grid-cols-[auto_1fr_auto] items-center gap-x-5 overflow-hidden py-5 transition-colors duration-500 hover:bg-bone/60 md:grid-cols-[70px_1fr_auto_auto] md:gap-x-8 md:py-7"
                 >
                   <span
                     aria-hidden
@@ -46,15 +46,15 @@ export function PracticeRows({ heading = true }: { heading?: boolean }) {
                     {p.index}
                   </span>
 
-                  <span className="display min-w-0 pr-2 text-[clamp(1.7rem,4.6vw,3.75rem)] leading-[1.02] text-ink transition-transform duration-500 ease-[var(--ease-precise)] group-hover:translate-x-2 md:group-hover:translate-x-4">
+                  <span className="display min-w-0 pr-2 text-[clamp(1.5rem,3.2vw,2.5rem)] leading-[1.02] text-ink transition-transform duration-500 ease-[var(--ease-precise)] group-hover:translate-x-2 md:group-hover:translate-x-4">
                     {p.title}
                   </span>
 
-                  <span className="hidden max-w-xs pb-2 text-[13px] leading-relaxed text-smoke lg:block xl:max-w-sm">
+                  <span className="hidden max-w-xs pb-1 text-[13px] leading-relaxed text-smoke lg:block xl:max-w-sm">
                     {p.short}
                   </span>
 
-                  <span className="mr-1 flex h-11 w-11 items-center justify-center rounded-full border border-line-dark-strong text-ink transition-all duration-500 group-hover:border-bronze group-hover:bg-bronze group-hover:text-ivory md:mr-3 md:h-14 md:w-14">
+                  <span className="mr-1 flex h-10 w-10 items-center justify-center rounded-full border border-line-dark-strong text-ink transition-all duration-500 group-hover:border-bronze group-hover:bg-bronze group-hover:text-ivory md:mr-3 md:h-12 md:w-12">
                     <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:rotate-45 md:h-5 md:w-5" />
                   </span>
                 </Link>

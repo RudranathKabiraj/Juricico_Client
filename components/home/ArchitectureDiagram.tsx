@@ -55,12 +55,12 @@ export function ArchitectureDiagram() {
 
   return (
     <section className="bg-ink">
-      <div className="shell py-16 md:py-24">
+      <div className="shell py-10 md:py-12">
         <EyebrowRow left="§ 05 — Why Juridico" right="The architecture of counsel" />
 
-        <div className="mt-14 grid items-center gap-16 lg:grid-cols-[1.15fr_1fr] lg:gap-10">
+        <div className="mt-8 grid items-center gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-10">
           <FadeIn className="order-2 lg:order-1">
-            <div ref={svgRef} className="relative mx-auto aspect-square w-full max-w-[520px]">
+            <div ref={svgRef} className="relative mx-auto aspect-square w-full max-w-[480px]">
               <svg viewBox="0 0 500 500" className="h-full w-full" role="img" aria-label="Diagram: Juridico at the center of legal, business, technology, compliance and strategy">
                 <circle cx={CX} cy={CY} r={R} fill="none" stroke="rgb(243 239 231 / 0.12)" strokeDasharray="2 7" />
                 <circle cx={CX} cy={CY} r={R + 52} fill="none" stroke="rgb(243 239 231 / 0.05)" />
@@ -130,15 +130,15 @@ export function ArchitectureDiagram() {
             <h2 className="display max-w-[14ch] text-balance text-[clamp(2.2rem,4.6vw,4rem)] text-ivory">
               One firm. <span className="italic text-gold">Every dimension</span> of the matter.
             </h2>
-            <ul className="mt-12 space-y-0 border-t border-line">
+            <ul className="mt-5 space-y-0 border-t border-line">
               {PILLARS.map((pillar, i) => (
                 <li key={pillar.title}>
                   <FadeIn delay={i * 0.08} y={20}>
-                    <div className="flex gap-6 border-b border-line py-7">
+                    <div className="flex gap-6 border-b border-line py-3 md:py-4">
                       <span className="label-sm shrink-0 pt-1 tabular-nums text-gold">0{i + 1}</span>
                       <div>
                         <h3 className="text-[16.5px] font-semibold tracking-wide text-ivory">{pillar.title}</h3>
-                        <p className="mt-2 max-w-md text-[13.5px] leading-relaxed text-fog">{pillar.copy}</p>
+                        <p className="mt-1.5 max-w-md text-[13.5px] leading-relaxed text-fog">{pillar.copy}</p>
                       </div>
                     </div>
                   </FadeIn>

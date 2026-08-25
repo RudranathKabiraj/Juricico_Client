@@ -157,7 +157,7 @@ export function Navbar() {
                 onMouseEnter={openMega}
                 id="mega-menu"
               >
-                <div className="border-b border-line bg-ink/95 backdrop-blur-xl">
+                <div className="border-b border-line bg-ink/98 backdrop-blur-2xl">
                   <div className="shell grid grid-cols-[1fr_280px] gap-14 py-12">
                     <div>
                       <p className="label-sm mb-8 text-fog">Practice Areas</p>
