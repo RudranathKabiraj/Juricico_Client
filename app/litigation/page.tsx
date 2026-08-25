@@ -26,22 +26,13 @@ export default function LitigationPage() {
       <section className="bg-ivory text-ink">
         <div className="shell py-24 md:py-32">
           <div className="flex items-center gap-4 text-bronze">
-            <span className="flex items-center gap-1.5 label-sm tabular-nums">
-              <JLogo dark={false} />
-              <span>02</span>
-            </span>
+            <span className="label-sm tabular-nums">02</span>
             <span className="h-px w-10 bg-line-dark" aria-hidden />
             <span className="label-sm">Litigation Drafting</span>
           </div>
 
-          <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20">
-            <FadeIn>
-              <h2 className="display max-w-[12ch] text-balance text-[clamp(2rem,4vw,3.4rem)] text-ink">
-                Litigation Drafting
-              </h2>
-            </FadeIn>
-
-            <ol className="grid gap-x-12 sm:grid-cols-2">
+          <div className="mt-12">
+            <ol className="grid gap-x-12 sm:grid-cols-2 md:grid-cols-3">
               {drafting.items.map((item, i) => (
                 <li
                   key={item}
