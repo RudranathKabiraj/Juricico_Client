@@ -54,7 +54,7 @@ export function CtaBanner() {
           <p className="mt-6 max-w-md text-sm leading-relaxed text-bone/65">Try it for free. No obligation needed.</p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <Link href="/appointment" className="btn-gold">
-              Request Appointment
+              <span className="shiny-text">Request Appointment</span>
               <ArrowUpRight className="h-4 w-4 btn-arrow" />
             </Link>
             <a href={`tel:${site.phoneHref}`} className="btn-ghost">

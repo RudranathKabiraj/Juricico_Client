@@ -444,4 +444,64 @@
   ::view-transition-new(root) {
     animation-duration: 0.01s;
   }
+
+  .shiny-text {
+    animation: none !important;
+    background: var(--color-ink) !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+
+  .shiny-text-light {
+    animation: none !important;
+    background: var(--color-ivory) !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+}
+
+@keyframes shiny-text-sweep {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+.shiny-text {
+  background: linear-gradient(
+    110deg,
+    var(--color-ink) 40%,
+    #ffffff 50%,
+    var(--color-ink) 60%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shiny-text-sweep 2.5s linear infinite;
+  display: inline-block;
+}
+
+.shiny-text-light {
+  background: linear-gradient(
+    110deg,
+    rgba(243, 239, 231, 0.7) 40%,
+    #ffffff 50%,
+    rgba(243, 239, 231, 0.7) 60%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shiny-text-sweep 2.5s linear infinite;
+  display: inline-block;
+}
+
+.btn-ghost:hover .shiny-text-light {
+  -webkit-text-fill-color: currentColor !important;
+  background: none !important;
 }

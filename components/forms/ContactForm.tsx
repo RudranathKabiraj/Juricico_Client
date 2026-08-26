@@ -20,7 +20,7 @@ function ContactSubmit() {
   const { pending } = useFormStatus();
   return (
     <SubmitButton pending={pending}>
-      Request a Consultation
+      <span className="shiny-text">Request a Consultation</span>
       <ArrowUpRight className="h-4 w-4 btn-arrow" />
     </SubmitButton>
   );

@@ -119,7 +119,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
             transition={{ delay: 0.45 }}
           >
             <Link href="/appointment" onClick={onClose} className="btn-gold w-full">
-              Request Consultation
+              <span className="shiny-text">Request Consultation</span>
               <ArrowUpRight className="h-4 w-4 btn-arrow" />
             </Link>
             <div className="mt-6 flex flex-col gap-2 text-sm text-fog">

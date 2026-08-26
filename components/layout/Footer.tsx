@@ -59,7 +59,7 @@ export function Footer() {
           </FadeIn>
           <FadeIn delay={0.15} className="shrink-0">
             <Link href="/contact" className="btn-solid">
-              Start a Conversation
+              <span className="shiny-text">Start a Conversation</span>
               <ArrowUpRight className="h-4 w-4 btn-arrow" />
             </Link>
           </FadeIn>

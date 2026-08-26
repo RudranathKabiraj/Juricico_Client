@@ -83,7 +83,7 @@ export default function ContactPage() {
             ))}
           </div>
 
-          <div className="mt-20 grid gap-16 lg:grid-cols-[1fr_1.35fr] lg:gap-24">
+          <div className="mt-20 grid gap-16 lg:grid-cols-2 lg:gap-24 items-start">
             <FadeIn>
               <h2 className="display max-w-[12ch] text-balance text-[clamp(2rem,4vw,3.25rem)] text-ivory">
                 Get in touch with us.
@@ -116,22 +116,50 @@ export default function ContactPage() {
               </dl>
 
               <div className="mt-10 flex gap-6">
-                {site.socials.map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="label-sm link-line text-fog hover:text-gold transition-colors"
-                  >
-                    {s.label}
-                  </a>
-                ))}
+                {site.socials.map((s) => {
+                  const labelLower = s.label.toLowerCase();
+                  let icon: React.ReactNode = null;
+                  if (labelLower === "facebook") {
+                    icon = (
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="h-5 w-5">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" strokeLinejoin="round" />
+                      </svg>
+                    );
+                  } else if (labelLower === "twitter") {
+                    icon = (
+                      <svg viewBox="0 0 24 24" fill="currentColor" className="h-4.5 w-4.5">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                      </svg>
+                    );
+                  } else if (labelLower === "linkedin") {
+                    icon = (
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="h-5 w-5">
+                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" strokeLinejoin="round" />
+                        <rect x="2" y="9" width="4" height="12" />
+                        <circle cx="4" cy="4" r="2" fill="currentColor" stroke="none" />
+                      </svg>
+                    );
+                  }
+
+                  return (
+                    <a
+                      key={s.label}
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-fog transition-colors duration-300 hover:border-gold hover:text-gold"
+                    >
+                      {icon}
+                    </a>
+                  );
+                })}
               </div>
             </FadeIn>
 
             <FadeIn delay={0.12}>
-              <p className="label-sm mb-6 text-gold">Send a message</p>
+              <h2 className="display max-w-[12ch] text-balance whitespace-nowrap text-[clamp(2rem,4vw,3.25rem)] text-ivory mb-8">
+                Send a message
+              </h2>
               <ContactForm />
             </FadeIn>
           </div>

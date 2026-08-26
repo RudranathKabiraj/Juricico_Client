@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
@@ -147,7 +147,8 @@ export function TextAreaField({
           required={required}
           aria-invalid={!!error}
           aria-describedby={error ? `${inputId}-error` : undefined}
-          className={cn("field resize-none pr-8", error && "border-[#d98f6a]")}
+          className={cn("field pr-8 resize-none", error && "border-[#d98f6a]")}
+          style={{ minHeight: `${rows * 20}px`, height: `${rows * 20}px`, overflow: "auto" }}
         />
         {/* Glow focus line expansion */}
         <div className="absolute bottom-0 left-0 h-[1.5px] w-full bg-gold scale-x-0 origin-center transition-transform duration-500 ease-[var(--ease-precise)] group-focus-within:scale-x-100" />

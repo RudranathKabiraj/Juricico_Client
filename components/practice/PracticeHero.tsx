@@ -51,7 +51,7 @@ export function PracticeHero({
               src={image}
               alt=""
               fill
-              preload
+              priority
               sizes="100vw"
               quality={75}
               className="pointer-events-none select-none object-cover opacity-40"

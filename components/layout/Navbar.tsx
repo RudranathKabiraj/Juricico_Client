@@ -118,7 +118,7 @@ export function Navbar() {
 
           <div className="flex items-center gap-5">
             <Link href="/appointment" className="btn-ghost hidden px-4 py-2.5 text-[10.5px] md:inline-flex">
-              Request Consultation
+              <span className="shiny-text-light">Request Consultation</span>
               <ArrowUpRight className="h-3.5 w-3.5 btn-arrow" />
             </Link>
 

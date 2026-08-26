@@ -23,6 +23,7 @@ export function ContactCityBg() {
           src="/contact-city-bg.jpg"
           alt=""
           fill
+          priority
           sizes="100vw"
           quality={75}
           className="pointer-events-none select-none object-cover opacity-20"
