@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
+import { FloatingContactDial } from "@/components/layout/FloatingContactDial";
 import { Preloader } from "@/components/system/Preloader";
 import { SmoothScroll } from "@/components/system/SmoothScroll";
 import { DisclaimerModal } from "@/components/system/DisclaimerModal";
@@ -105,10 +106,11 @@ export default function Layout({ children }: LayoutProps<"/">) {
         <DisclaimerModal />
         <ScrollProgress />
         <Navbar />
-        <main id="main">{children}</main>
+        <main id="main" style={{ viewTransitionName: "main-content" }}>{children}</main>
         <Footer />
         <div aria-hidden className="h-[57px] lg:hidden" />
         <MobileActionBar />
+        <FloatingContactDial />
       </body>
     </html>
   );

@@ -34,7 +34,7 @@ export function SmoothScroll() {
           const element = document.querySelector(anchor.hash);
           if (element) {
             e.preventDefault();
-            lenis.scrollTo(element, { offset: -100, duration: 1.2 });
+            lenis.scrollTo(element as HTMLElement, { offset: -100, duration: 1.2 });
             window.history.pushState(null, "", anchor.hash);
           }
         }
@@ -47,7 +47,7 @@ export function SmoothScroll() {
       setTimeout(() => {
         const target = document.querySelector(window.location.hash);
         if (target) {
-          lenis.scrollTo(target, { offset: -100, duration: 1.2 });
+          lenis.scrollTo(target as HTMLElement, { offset: -100, duration: 1.2 });
         }
       }, 400);
     }

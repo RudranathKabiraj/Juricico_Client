@@ -2,13 +2,16 @@ export const offices = [
   {
     name: "Registered Office",
     lines: [
-      "RZF1/337, Upper Ground Floor,",
-      "Rudra Apartment, Street No. 3,",
+      "RZD-1A/5/25A, First Floor,",
+      "Front Side, Street No 5,",
       "Mahavir Enclave,",
       "New Delhi – 110045",
     ],
     tel: "+919958259116",
     tag: "NEW DELHI",
+    // Local image — loads instantly from Next.js public folder
+    staticMapUrl: "/map-mahavir-enclave.jpg",
+    gmapsSearch: "https://www.google.com/maps/search/?api=1&query=RZD-1A%2F5%2F25A+Mahavir+Enclave+New+Delhi+110045",
   },
   {
     name: "Dwarka Court",
@@ -19,6 +22,9 @@ export const offices = [
     ],
     tel: "+919958259116",
     tag: "DISTRICT COURT",
+    // Local image — loads instantly from Next.js public folder
+    staticMapUrl: "/map-dwarka-court.jpg",
+    gmapsSearch: "https://www.google.com/maps/search/?api=1&query=Dwarka+District+Court+Lawyers+Block+New+Delhi",
   },
   {
     name: "Saket Court",
@@ -29,6 +35,9 @@ export const offices = [
     ],
     tel: "+919958259116",
     tag: "DISTRICT COURT",
+    // Local image — loads instantly from Next.js public folder
+    staticMapUrl: "/map-saket-court.jpg",
+    gmapsSearch: "https://www.google.com/maps/search/?api=1&query=Saket+District+Court+Lawyers+Block+New+Delhi",
   },
 ] as const;
 

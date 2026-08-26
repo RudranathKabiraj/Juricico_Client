@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useState } from "react";
 import { testimonials } from "@/content/testimonials";
+import { AmbientParticles } from "@/components/system/AmbientParticles";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -47,6 +48,7 @@ export function Testimonials() {
             "radial-gradient(ellipse 65% 55% at 30% 40%, rgba(180,154,106,0.10), transparent 70%), radial-gradient(ellipse 50% 50% at 75% 65%, rgba(140,115,80,0.07), transparent 65%)",
         }}
       />
+      <AmbientParticles count={10} color="bronze" opacity={0.15} sizeRange={[1.5, 3]} speedRange={[20, 35]} />
       <div className="shell relative flex min-h-[520px] md:min-h-[540px] flex-col py-10 md:py-12">
         <div className="flex items-center justify-between gap-4 text-smoke">
           <div className="flex items-center gap-4">

@@ -158,50 +158,33 @@ export function Navbar() {
                 id="mega-menu"
               >
                 <div className="border-b border-line bg-ink">
-                  <div className="shell grid grid-cols-[1fr_280px] gap-14 py-12">
+                  <div className="shell py-10">
                     <div>
-                      <p className="label-sm mb-8 text-fog">Practice Areas</p>
-                      <ul className="grid grid-cols-4 gap-8">
+                      <p className="label-sm mb-6 text-fog">Practice Areas</p>
+                      <ul className="grid grid-cols-4 gap-x-8 gap-y-4">
                         {practices.map((p, i) => (
                           <motion.li
                             key={p.slug}
-                            initial={{ opacity: 0, y: 16 }}
+                            initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.06 * i + 0.05, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                            transition={{ delay: 0.02 * i + 0.02, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                           >
                             <Link
                               href={p.slug}
                               onClick={() => setMegaOpen(false)}
-                              className="group/item block border-t border-line pt-5 transition-colors duration-300 hover:border-gold/60"
+                              className={cn(
+                                "group/item flex items-baseline gap-2.5 border-b border-line/40 pb-2 transition-colors duration-300 hover:border-gold/60",
+                                isActive(p.slug) && "border-gold/60"
+                              )}
                             >
-                              <span className="label-sm block text-gold tabular-nums">{p.index}</span>
-                              <span className="mt-3 block font-display text-[22px] font-medium leading-tight text-ivory transition-colors duration-300 group-hover/item:text-gold">
+                              <span className="label-sm tabular-nums text-gold/75">{p.index}</span>
+                              <span className={cn("font-display text-[15px] font-medium text-ivory/90 group-hover/item:text-gold transition-colors duration-300", isActive(p.slug) && "text-gold")}>
                                 {p.title}
                               </span>
-                              <span className="mt-3 block text-[12.5px] leading-relaxed text-fog">
-                                {p.menuDescription}
-                              </span>
-                              <ArrowUpRight className="mt-4 h-4 w-4 text-fog transition-all duration-300 group-hover/item:translate-x-1 group-hover/item:-translate-y-1 group-hover/item:text-gold" />
                             </Link>
                           </motion.li>
                         ))}
                       </ul>
-                    </div>
-                    <div className="flex flex-col justify-between border-l border-line pl-10">
-                      <div>
-                        <p className="label-sm text-fog">First consultation free</p>
-                        <p className="mt-3 font-display text-xl italic text-bone">
-                          No obligation needed.
-                        </p>
-                      </div>
-                      <Link
-                        href="/appointment"
-                        onClick={() => setMegaOpen(false)}
-                        className="mt-8 inline-flex items-center gap-2 label-sm text-gold link-line w-fit"
-                      >
-                        Request Appointment
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </Link>
                     </div>
                   </div>
                 </div>

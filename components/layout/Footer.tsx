@@ -137,8 +137,8 @@ export function Footer() {
           <div>
             <p className="label-sm mb-6 text-gold">Offices</p>
             <p className="max-w-xs text-[13.5px] leading-relaxed text-bone/85">
-              RZF1/337, Upper Ground Floor, Rudra Apartment,
-              Street No. 3, Mahavir Enclave, New Delhi – 110045
+              RZD-1A/5/25A, First Floor, Front Side,
+              Street No 5, Mahavir Enclave, New Delhi – 110045
             </p>
             <p className="mt-5 flex flex-wrap gap-x-2 gap-y-1 text-[12.5px] text-fog">
               {cities.map((c, i) => (

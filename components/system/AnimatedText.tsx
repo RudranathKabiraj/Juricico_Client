@@ -3,6 +3,7 @@
 import { motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useArm } from "./useArm";
+import { cn } from "@/lib/utils";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -101,3 +102,42 @@ export function ScrollIllumination({ text, className }: { text: string; classNam
     </p>
   );
 }
+
+export function CharacterReveal({
+  text,
+  className,
+  delay = 0,
+  stagger = 0.02,
+}: {
+  text: string;
+  className?: string;
+  delay?: number;
+  stagger?: number;
+}) {
+  const reduce = useReducedMotion();
+  const { ref, hidden } = useRevealGate<HTMLSpanElement>();
+
+  if (reduce) return <span className={className}>{text}</span>;
+
+  return (
+    <span ref={ref} className={cn("inline-block", className)}>
+      {text.split("").map((char, i) => (
+        <span key={i} className="inline-block overflow-hidden pb-[0.08em] -mb-[0.08em]">
+          <motion.span
+            className="inline-block will-change-transform"
+            initial={{ y: "100%" }}
+            animate={{ y: hidden ? "100%" : "0%" }}
+            transition={{
+              duration: 0.55,
+              ease: [0.16, 1, 0.3, 1],
+              delay: hidden ? 0 : delay + i * stagger,
+            }}
+          >
+            {char === " " ? "\u00A0" : char}
+          </motion.span>
+        </span>
+      ))}
+    </span>
+  );
+}
+

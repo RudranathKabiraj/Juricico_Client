@@ -1,7 +1,26 @@
 "use client";
 
+import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
+
+// Custom Check Icon for Validation
+function CheckIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      {...props}
+    >
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+  );
+}
 
 export function Field({
   label,
@@ -22,24 +41,62 @@ export function Field({
   className?: string;
   min?: string;
 }) {
+  const [value, setValue] = useState("");
   const inputId = `${name}-input`;
+
+  // Validation rules for showing a subtle success tick
+  const isValid = () => {
+    if (!value) return false;
+    if (required && value.trim() === "") return false;
+    if (type === "email") {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    }
+    if (type === "tel") {
+      return value.replace(/\D/g, "").length >= 10;
+    }
+    return value.length >= 2;
+  };
+
   return (
-    <div className={cn("relative", className)}>
-      <label htmlFor={inputId} className="field-label">
+    <div className={cn("relative group", className)}>
+      <label
+        htmlFor={inputId}
+        className="field-label transition-colors duration-300 group-focus-within:text-gold"
+      >
         {label}
         {required ? <span aria-hidden> *</span> : null}
       </label>
-      <input
-        id={inputId}
-        name={name}
-        type={type}
-        required={required}
-        autoComplete={autoComplete}
-        min={min}
-        aria-invalid={!!error}
-        aria-describedby={error ? `${inputId}-error` : undefined}
-        className={cn("field", error && "border-[#d98f6a]")}
-      />
+      <div className="relative">
+        <input
+          id={inputId}
+          name={name}
+          type={type}
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          required={required}
+          autoComplete={autoComplete}
+          min={min}
+          aria-invalid={!!error}
+          aria-describedby={error ? `${inputId}-error` : undefined}
+          className={cn("field pr-8", error && "border-[#d98f6a]")}
+        />
+        {/* Glow focus line expansion */}
+        <div className="absolute bottom-0 left-0 h-[1.5px] w-full bg-gold scale-x-0 origin-center transition-transform duration-500 ease-[var(--ease-precise)] group-focus-within:scale-x-100" />
+        
+        {/* Success checkmark validation */}
+        <AnimatePresence>
+          {isValid() && !error && (
+            <motion.span
+              initial={{ opacity: 0, scale: 0.5, y: "-50%" }}
+              animate={{ opacity: 0.8, scale: 1, y: "-50%" }}
+              exit={{ opacity: 0, scale: 0.5, y: "-50%" }}
+              className="absolute right-0 top-1/2 text-gold"
+            >
+              <CheckIcon className="h-4.5 w-4.5" />
+            </motion.span>
+          )}
+        </AnimatePresence>
+      </div>
       {error ? (
         <p id={`${inputId}-error`} role="alert" className="field-error">
           {error}
@@ -62,22 +119,53 @@ export function TextAreaField({
   required?: boolean;
   rows?: number;
 }) {
+  const [value, setValue] = useState("");
   const inputId = `${name}-input`;
+
+  const isValid = () => {
+    if (!value) return false;
+    if (required && value.trim() === "") return false;
+    return value.length >= 5;
+  };
+
   return (
-    <div>
-      <label htmlFor={inputId} className="field-label">
+    <div className="relative group sm:col-span-2">
+      <label
+        htmlFor={inputId}
+        className="field-label transition-colors duration-300 group-focus-within:text-gold"
+      >
         {label}
         {required ? <span aria-hidden> *</span> : null}
       </label>
-      <textarea
-        id={inputId}
-        name={name}
-        rows={rows}
-        required={required}
-        aria-invalid={!!error}
-        aria-describedby={error ? `${inputId}-error` : undefined}
-        className={cn("field resize-none", error && "border-[#d98f6a]")}
-      />
+      <div className="relative">
+        <textarea
+          id={inputId}
+          name={name}
+          rows={rows}
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          required={required}
+          aria-invalid={!!error}
+          aria-describedby={error ? `${inputId}-error` : undefined}
+          className={cn("field resize-none pr-8", error && "border-[#d98f6a]")}
+        />
+        {/* Glow focus line expansion */}
+        <div className="absolute bottom-0 left-0 h-[1.5px] w-full bg-gold scale-x-0 origin-center transition-transform duration-500 ease-[var(--ease-precise)] group-focus-within:scale-x-100" />
+        
+        {/* Success checkmark validation */}
+        <AnimatePresence>
+          {isValid() && !error && (
+            <motion.span
+              initial={{ opacity: 0, scale: 0.5 }}
+              animate={{ opacity: 0.8, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.5 }}
+              className="absolute right-0 bottom-4 text-gold"
+            >
+              <CheckIcon className="h-4.5 w-4.5" />
+            </motion.span>
+          )}
+        </AnimatePresence>
+      </div>
       {error ? (
         <p id={`${inputId}-error`} role="alert" className="field-error">
           {error}
@@ -102,30 +190,64 @@ export function SelectField({
   required?: boolean;
   placeholder?: string;
 }) {
+  const [value, setValue] = useState("");
   const inputId = `${name}-input`;
+
+  const isValid = () => {
+    return value !== "";
+  };
+
   return (
-    <div className="relative">
-      <label htmlFor={inputId} className="field-label">
+    <div className="relative group">
+      <label
+        htmlFor={inputId}
+        className="field-label transition-colors duration-300 group-focus-within:text-gold"
+      >
         {label}
         {required ? <span aria-hidden> *</span> : null}
       </label>
-      <select
-        id={inputId}
-        name={name}
-        required={required}
-        aria-invalid={!!error}
-        aria-describedby={error ? `${inputId}-error` : undefined}
-        className={cn("field appearance-none bg-transparent", error && "border-[#d98f6a]")}
-        defaultValue=""
-      >
-        {placeholder ? <option value="" disabled>{placeholder}</option> : null}
-        {options.map((o) => (
-          <option key={o.value} value={o.value}>
-            {o.label}
-          </option>
-        ))}
-      </select>
-      <span aria-hidden className="pointer-events-none absolute right-1 bottom-5 text-fog">▾</span>
+      <div className="relative">
+        <select
+          id={inputId}
+          name={name}
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          required={required}
+          aria-invalid={!!error}
+          aria-describedby={error ? `${inputId}-error` : undefined}
+          className={cn("field appearance-none bg-transparent pr-8", error && "border-[#d98f6a]")}
+        >
+          {placeholder ? <option value="" disabled>{placeholder}</option> : null}
+          {options.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </select>
+        {/* Glow focus line expansion */}
+        <div className="absolute bottom-0 left-0 h-[1.5px] w-full bg-gold scale-x-0 origin-center transition-transform duration-500 ease-[var(--ease-precise)] group-focus-within:scale-x-100" />
+        
+        <span aria-hidden className="pointer-events-none absolute right-1 bottom-4 text-fog group-focus-within:text-gold transition-colors duration-300">▾</span>
+        
+        {/* Success checkmark validation */}
+        <AnimatePresence>
+          {isValid() && !error && (
+            <motion.span
+              initial={{ opacity: 0, scale: 0.5, y: "-50%" }}
+              animate={{ opacity: 0.8, scale: 1, y: "-50%" }}
+              exit={{ opacity: 0, scale: 0.5, y: "-50%" }}
+              className="absolute right-6 top-1/2 text-gold"
+            >
+              <CheckIcon className="h-4.5 w-4.5" />
+            </motion.span>
+          )}
+        </AnimatePresence>
+      </div>
+      {error ? (
+        <p id={`${inputId}-error`} role="alert" className="field-error">
+          {error}
+        </p>
+      ) : null}
     </div>
   );
 }

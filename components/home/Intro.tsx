@@ -30,19 +30,13 @@ export function Intro() {
           <FadeIn delay={0.12} className="flex flex-col justify-between gap-10">
             <div className="space-y-6 text-[15.5px] leading-relaxed text-ink/75">
               <p className="border-l-2 border-gold pl-6 text-ink first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-6xl first-letter:leading-[0.8] first-letter:text-bronze">
-                Juridico is a multifaceted law firm providing services in corporate, commercial and legal matters
-                and is dedicated to provide the highest quality services to its clients.
+                Juridico Consultancy & Partners is a multifaceted law firm incorporated in 2020 providing comprehensive legal, corporate, commercial and management advisory services to individuals, entrepreneurs, startups, businesses and corporate organisations. We are committed to delivering high-quality, practical and result-oriented legal solutions tailored to the diverse and evolving needs of our clients.
               </p>
               <p>
-                Juridico believes in closely understanding the problems of its clients and solving them with a unique
-                combination of legal and practical skills of its teams. Our vision is to be a &ldquo;one-stop solution to every
-                legal, corporate and management problem&rdquo; that its clients may encounter in achieving their business
-                goals and objectives.
+                At Juridico, we believe that effective legal advice begins with a thorough understanding of our client&apos;s business, objectives, challenges and the practical circumstances surrounding each matter. We work closely with our clients to understand their requirements, identify potential legal and commercial risks, and develop solutions that are legally sound, commercially viable and aligned with their business objectives.
               </p>
               <p>
-                Juridico have a dedicated team of professionals from various fields that have attained highest quality
-                of expertise in delivering best solution and hassle free services to its clientele. We always try to
-                use innovation at work approach in our services to provide one stop solutions to our clients.
+                Our vision is to be a &ldquo;one-stop solution to every legal, corporate and management problem&rdquo; that our clients may encounter in establishing, operating, protecting and growing their businesses. We aim to build long-term professional relationships with our clients by becoming a trusted legal and strategic partner, providing timely, practical and commercially focused advice rather than merely acting as a conventional legal service provider.
               </p>
             </div>
             <Link

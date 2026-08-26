@@ -36,8 +36,8 @@ const MATRIX: { stage: string; items: string[] }[] = [
 
 export function ComplianceMatrix() {
   return (
-    <section className="bg-coal">
-      <div className="shell py-24 md:py-32">
+    <div className="bg-transparent">
+      <div className="shell pb-24 md:pb-32 pt-4 md:pt-8">
         <EyebrowRow left="The Compliance Matrix" right="Register · License · Approve · Maintain" />
 
         <Reveal className="mt-16 border-t border-line">
@@ -75,6 +75,6 @@ export function ComplianceMatrix() {
           stage at which they are typically required.
         </p>
       </div>
-    </section>
+    </div>
   );
 }

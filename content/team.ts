@@ -14,28 +14,32 @@ export const team: TeamMember[] = [
     role: "Managing Partner",
     photo: "/team/prafulla-rocky.jpg",
     bio: [
-      "Mr. Prafulla is a lawyer by profession. He has extensive experience of 6 years in IP Management, Contract Management and Corporate Consultancy. He is also expert in legal matters related to civil suits, family litigation, labour laws, recovery suits, consumer complaint and corporate litigation.",
-      "Mr. Prafulla is a qualified Law Graduate and is an active member of the Bar Council of Delhi and Delhi High Court Bar Association. An avid networker, he has excellent rapport with regulators. He leverages his superb organizational ability for all delivery mandates at Juridico Consultancy & Partners.",
-      "Since the inception of Juridico Consultancy & Partners, Mr. Prafulla has been playing a crucial role in defining new standards of intellectual property and legal services in India. He firmly believes that education and qualitative research play a key role in providing high standard services. In furtherance of this belief, he continuously engages himself in various national and international training programs, seminars and professional courses.",
-      "Prafulla believes in delivering quality work to clients and on time — being aware of the value of both the content and the essence of time in legal proceedings and filings. His eye for detail ensures that even the minute issues are looked into, and as and when required, material is ready beforehand so that there are no surprise elements.",
+      "Mr. Prafulla Rocky is a practising lawyer and Managing Partner at Juridico Consultancy & Partners, with over 12 years of professional experience across Intellectual Property, Contract Management, Corporate & Commercial Advisory, Compliance, Dispute Resolution and Litigation. His practice combines legal expertise with a strong understanding of business and commercial requirements, enabling him to provide practical, strategic and result-oriented legal solutions.",
+      "He is a qualified Law Graduate, enrolled with the Bar Council of Delhi, and associated with the Delhi High Court Bar Association. Over the course of his professional journey, Mr. Rocky has advised and represented individuals, entrepreneurs, startups, businesses and corporate organisations on a broad spectrum of legal and commercial matters.",
+      "His areas of practice include Corporate & Commercial Law, Intellectual Property, Contract Management, Civil & Commercial Litigation, Debt Recovery, Consumer Disputes, Labour & Employment, Property Disputes, Family Litigation and Corporate Disputes. He has particular experience in IP portfolio management, trademark and copyright matters, commercial contracts, legal documentation, regulatory compliance, risk management and enforcement of contractual and intellectual-property rights.",
+      "Mr. Rocky also has substantial experience in recovery proceedings and commercial disputes, assisting clients throughout the dispute lifecycle—from legal assessment, strategy and drafting to negotiations, mediation, arbitration and court proceedings. His approach focuses on understanding both the legal and commercial dimensions of a matter before determining the most effective course of action.",
+      "As Managing Partner, Mr. Rocky plays an integral role in shaping the professional standards, legal strategy and client-service philosophy of Juridico Consultancy & Partners. He believes that effective legal practice requires more than an understanding of the law; it requires thorough preparation, commercial awareness, strategic thinking, attention to detail and timely execution.",
+      "He places particular emphasis on proactive legal risk management, ensuring that potential issues are identified at an early stage and that appropriate legal and commercial safeguards are incorporated wherever possible. His meticulous approach to documentation, evidence and legal strategy enables clients to approach complex matters with greater clarity and confidence.",
+      "Mr. Rocky is committed to continuous professional development, legal research and keeping abreast of evolving legal and regulatory developments. His professional philosophy is founded on delivering clear, commercially relevant and timely legal advice, while maintaining the highest standards of professional integrity and client service."
     ],
     expertise: [
-      "IP Management",
+      "Corporate & Commercial Law",
+      "Intellectual Property",
       "Contract Management",
-      "Corporate Consultancy",
-      "Civil Suits",
+      "Civil & Commercial Litigation",
+      "Debt Recovery",
+      "Consumer Disputes",
+      "Labour & Employment",
+      "Property Disputes",
       "Family Litigation",
-      "Labour Laws",
-      "Recovery Suits",
-      "Consumer Complaints",
-      "Corporate Litigation",
-    ],
+      "Corporate Disputes"
+    ]
   },
   {
     slug: "prashum-lucky",
     name: "Prashum Lucky",
     role: "Partner",
-    bio: ["Prashum Lucky is an engineer by profession."],
+    bio: []
   },
   {
     slug: "ravi-shankar-kumar",
@@ -43,9 +47,9 @@ export const team: TeamMember[] = [
     role: "Associate Partner",
     photo: "/team/ravi-shankar.png",
     bio: [
-      "Mr. Ravi is a fellow member of the Institute of Company Secretaries of India (ICSI). Mr. Ravi has completed his MBA in Finance from Amity University and also completed his B.Com with Accounts (Honors) from Patna University.",
-      "He has more than 7 years of experience in the NBFC sector in the field of secretarial, legal, finance, fund raising, NBFC registration and its related matters, RBI compliances, business development, ESOP, capital structuring, society/trust registration, developing business plans, budgeting, setting up business models for on-lending, hand-holding and capacity building.",
-      "Mr. Ravi has worked with Satin Creditcare Network Limited, Shikhar Microfinance Private Limited and NHPC Limited.",
+      "Mr. Ravi is a fellow member of the Institute of Company Secretary of India (ICSI). Mr. Ravi has completed his MBA in Finance from Amity University and also completed his B.Com with accounts (Honors) from Patna University.",
+      "He has more than 7 year of experience in the NBFC sector in the field of Secretarial, legal, Finance, Fund Raising, NBFC registration & its related matters, RBI Compliances, Business Development, ESOP, Capital Structuring, Society/Trust Registration, Developing Business Plan, Budgeting, Setting up business model for on-lending, Hand holding & capacity building.",
+      "Mr. Ravi has worked with Satin Creditcare Network Limited, Shikhar Microfinance Private Limited and NHPC Limited."
     ],
     expertise: [
       "Company Secretarial",
@@ -53,19 +57,14 @@ export const team: TeamMember[] = [
       "Fund Raising",
       "Capital Structuring",
       "ESOP",
-      "Business Planning",
-    ],
+      "Business Planning"
+    ]
   },
   {
     slug: "ambesh-tiwari",
     name: "Ambesh Tiwari",
     role: "Technology Partner",
     photo: "/team/ambesh-tiwari.png",
-    bio: [
-      "Ambesh Tiwari is an entrepreneurial marketer — a perfect mix of technology and management. He runs his own digital marketing agency.",
-      "Ambesh holds a PGDBA in Marketing from Symbiosis University, Pune. Earlier, he did B.Tech in Electronics and Telecommunication. An entrepreneurial marketer with a proven track record in running marketing campaigns and increasing market share for leading companies.",
-      "With over 6+ years of experience devising and delivering complex marketing strategies for large brands as well as his own privately owned business venture, his expertise spans all channels of marketing including online, print and social media — giving him a holistic approach that explores every avenue in the pursuit of reaching the target market.",
-    ],
-    expertise: ["Digital Strategy", "Technology", "Brand Growth", "Marketing"],
-  },
+    bio: []
+  }
 ];

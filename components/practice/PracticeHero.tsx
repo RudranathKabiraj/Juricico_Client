@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
 import { EyebrowRow } from "@/components/system/SectionHeading";
@@ -12,11 +12,15 @@ export function PracticeHero({
   title,
   intro,
   image,
+  children,
+  blurChildren = false,
 }: {
   index: string;
   title: string;
   intro?: string[];
   image?: string;
+  children?: React.ReactNode;
+  blurChildren?: boolean;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -24,8 +28,16 @@ export function PracticeHero({
     offset: ["start start", "end start"],
   });
 
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
   const reduceMotion = useReducedMotion();
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.2]);
+  const scale = useTransform(scrollYProgress, [0, 1], isMobile ? [1.05, 1.8] : [1, 1.2]);
 
   return (
     <section ref={containerRef} className="relative overflow-hidden border-b border-line bg-ink">
@@ -79,6 +91,12 @@ export function PracticeHero({
           </div>
         ) : null}
       </div>
+
+      {children ? (
+        <div className={blurChildren ? "relative z-10 bg-[#0a0a09]/30 backdrop-blur-[6px]" : "relative z-10"}>
+          {children}
+        </div>
+      ) : null}
     </section>
   );
 }

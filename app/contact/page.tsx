@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import { Fragment } from "react";
-import { AnimatedLines } from "@/components/system/AnimatedText";
-import { EyebrowRow } from "@/components/system/SectionHeading";
+import Image from "next/image";
 import { FadeIn } from "@/components/system/Reveal";
+import { CharacterReveal } from "@/components/system/AnimatedText";
 import { offices } from "@/content/offices";
 import { site } from "@/content/site";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { ArrowUpRight, Diamond } from "@/components/system/icons";
+
+import { ContactCityBg } from "@/components/contact/ContactCityBg";
+import { GlowCard } from "@/components/system/GlowCard";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -18,55 +20,65 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-line bg-ink">
-        <div
-          aria-hidden
-          className="grid-bg absolute inset-0 opacity-50"
-          style={{
-            maskImage: "linear-gradient(to bottom, black, transparent)",
-            WebkitMaskImage: "linear-gradient(to bottom, black, transparent)",
-          }}
-        />
-        <div className="shell relative pb-20 pt-36 md:pb-28 md:pt-44">
-          <EyebrowRow left="Contact" right="New Delhi · Delhi NCR" />
-          <h1 className="display mt-12 max-w-[15ch] text-balance text-[clamp(2.8rem,7.5vw,6.5rem)] text-ivory">
-            <AnimatedLines
-              lines={[
-                <Fragment key="line-1">Start a</Fragment>,
-                <Fragment key="line-2">
-                  <em className="italic text-gold">conversation.</em>
-                </Fragment>,
-              ]}
-            />
-          </h1>
-        </div>
-      </section>
+      <section className="relative overflow-hidden bg-ink">
+        <ContactCityBg />
+        <div className="shell relative z-10 py-24 md:py-32">
 
-      <section className="bg-coal">
-        <div className="shell py-24 md:py-32">
+          {/* Large display heading matching home page "Law, built" size */}
+            <h1 className="display mb-16 text-center text-[clamp(2.5rem,6.5vw,5.5rem)] text-ivory">
+              <CharacterReveal text="Contact Us" />
+            </h1>
+
           <div className="grid gap-x-10 gap-y-8 sm:grid-cols-3">
             {offices.map((office, i) => (
               <FadeIn key={office.name} delay={i * 0.07}>
-                <address className="group flex h-full flex-col border border-line p-7 transition-colors duration-500 hover:border-gold/50 not-italic">
-                  <p className="label-sm flex items-center gap-3 text-gold">
-                    <Diamond /> {office.tag}
-                  </p>
-                  <h2 className="display mt-4 text-[clamp(1.5rem,2.4vw,1.9rem)] text-ivory">{office.name}</h2>
-                  <p className="mt-4 flex-1 text-[13.5px] leading-relaxed text-fog">
-                    {office.lines.map((line) => (
-                      <span key={line} className="block">
-                        {line}
-                      </span>
-                    ))}
-                  </p>
+                <GlowCard as="address" className="group flex h-full flex-col not-italic hover:border-gold/50">
+                  {/* Map thumbnail — click opens Google Maps */}
                   <a
-                    href={`tel:${office.tel}`}
-                    className="group/link mt-6 inline-flex w-fit items-center gap-2 label-sm link-line text-bone/80 hover:text-gold transition-colors"
+                    href={office.gmapsSearch}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative block h-40 overflow-hidden"
+                    aria-label={`Open ${office.name} in Google Maps`}
                   >
-                    Call Us
-                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover/link:translate-x-1 group-hover/link:-translate-y-1" />
+                    {/* Local map image — loads instantly from /public */}
+                    <Image
+                      src={office.staticMapUrl}
+                      alt={`Map showing ${office.name}`}
+                      fill
+                      sizes="(max-width: 640px) 100vw, 33vw"
+                      className="object-cover"
+                      style={{
+                        filter: "brightness(0.85) contrast(1.1) saturate(0.8)",
+                      }}
+                      priority={true}
+                    />
+                    <span className="absolute bottom-2 right-2 flex items-center gap-1 rounded bg-ink/80 px-2 py-1 text-[10px] font-medium tracking-wide text-gold backdrop-blur-sm border border-gold/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      Open in Maps <ArrowUpRight className="h-2.5 w-2.5" />
+                    </span>
                   </a>
-                </address>
+                  {/* Existing card content */}
+                  <div className="flex flex-col flex-1 p-7">
+                    <p className="label-sm flex items-center gap-3 text-gold">
+                      <Diamond /> {office.tag}
+                    </p>
+                    <h2 className="display mt-4 text-[clamp(1.5rem,2.4vw,1.9rem)] text-ivory">{office.name}</h2>
+                    <p className="mt-4 flex-1 text-[13.5px] leading-relaxed text-fog">
+                      {office.lines.map((line) => (
+                        <span key={line} className="block">
+                          {line}
+                        </span>
+                      ))}
+                    </p>
+                    <a
+                      href={`tel:${office.tel}`}
+                      className="group/link mt-6 inline-flex w-fit items-center gap-2 label-sm link-line text-bone/80 hover:text-gold transition-colors"
+                    >
+                      Call Us
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover/link:translate-x-1 group-hover/link:-translate-y-1" />
+                    </a>
+                  </div>
+                </GlowCard>
               </FadeIn>
             ))}
           </div>
@@ -123,8 +135,11 @@ export default function ContactPage() {
               <ContactForm />
             </FadeIn>
           </div>
+
         </div>
       </section>
+
+
     </>
   );
 }

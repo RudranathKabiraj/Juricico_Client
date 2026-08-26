@@ -5,7 +5,7 @@ export const site = {
   description:
     "A multifaceted law firm providing services in corporate, commercial and legal matters, dedicated to the highest quality of service to its clients.",
   url: "https://juridico.co.in",
-  phoneDisplay: "+91 99582 59116",
+  phoneDisplay: "9958259116",
   phoneHref: "+919958259116",
   email: "info@juridico.co.in",
   whatsapp: "https://wa.me/919958259116",
@@ -14,9 +14,9 @@ export const site = {
     { days: "Sunday", time: "Closed" },
   ],
   socials: [
-    { label: "Facebook", href: "https://www.facebook.com/JuridicoIndia/" },
-    { label: "Twitter", href: "https://www.twitter.com/JuridicoIndia/" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/company/JuridicoIndia/" },
+    { label: "Facebook", href: "https://facebook.com/juridicoindia" },
+    { label: "Twitter", href: "https://x.com/juridicoindia" },
+    { label: "LinkedIn", href: "https://linkedin.com/company/juridicoindia/" },
   ],
   credit: { label: "Developed & Managed by BDA Technologies", href: "https://www.bdatechnologies.com" },
 } as const;

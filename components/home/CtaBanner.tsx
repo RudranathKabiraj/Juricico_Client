@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Fragment, useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { Fragment } from "react";
 import { AnimatedLines } from "@/components/system/AnimatedText";
 import { ArrowUpRight, Diamond } from "@/components/system/icons";
 import { site } from "@/content/site";
@@ -12,50 +11,16 @@ import { cities } from "@/content/offices";
 const otherCities = cities.filter((c) => c.name !== "Delhi").map((c) => c.name);
 
 export function CtaBanner() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"],
-  });
-  const reduce = useReducedMotion();
-  const scaleGlow1 = useTransform(scrollYProgress, [0, 1], [0.9, 1.25]);
-  const xGlow1 = useTransform(scrollYProgress, [0, 1], [-30, 30]);
-  const scaleGlow2 = useTransform(scrollYProgress, [0, 1], [0.8, 1.15]);
-  const yGlow2 = useTransform(scrollYProgress, [0, 1], [50, -50]);
-
   return (
-    <section ref={containerRef} className="relative overflow-hidden border-y border-line bg-ink">
-      {/* Dynamic Ambient Gold Glows */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {/* Soft Bronze/Gold Flare 1 (Bottom-Left) */}
-        <motion.div
-          className="absolute rounded-full"
-          style={{
-            width: "650px",
-            height: "650px",
-            background: "radial-gradient(circle, rgba(140, 115, 80, 0.18) 0%, rgba(140, 115, 80, 0) 70%)",
-            bottom: "-25%",
-            left: "-10%",
-            scale: reduce ? 1 : scaleGlow1,
-            x: reduce ? 0 : xGlow1,
-            filter: "blur(60px)",
-          }}
-        />
-        {/* Soft Gold Flare 2 (Top-Right) */}
-        <motion.div
-          className="absolute rounded-full"
-          style={{
-            width: "450px",
-            height: "450px",
-            background: "radial-gradient(circle, rgba(180, 154, 106, 0.12) 0%, rgba(180, 154, 106, 0) 70%)",
-            top: "-15%",
-            right: "5%",
-            scale: reduce ? 1 : scaleGlow2,
-            y: reduce ? 0 : yGlow2,
-            filter: "blur(50px)",
-          }}
-        />
-      </div>
+    <section className="relative overflow-hidden border-y border-line bg-ink">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 55% 50% at 20% 65%, rgba(140,115,80,0.10), transparent 65%), radial-gradient(ellipse 45% 45% at 80% 25%, rgba(180,154,106,0.08), transparent 60%)",
+        }}
+      />
       <div
         aria-hidden
         className="pointer-events-none absolute -right-12 top-1/2 hidden h-[34rem] w-[22rem] -translate-y-1/2 overflow-hidden select-none opacity-[0.03] xl:block"

@@ -42,13 +42,10 @@ export function Philosophy() {
 
         <div className="mt-10 grid gap-8 text-[15px] leading-relaxed text-bone/70 md:grid-cols-2 lg:gap-16">
           <p>
-            Juridico understands the issues faced by corporate decision makers because many of our lawyers have held
-            key in-house positions across various corporates and transnational organisations.
+            At Juridico, we believe that effective legal advice begins with a thorough understanding of our client&apos;s business, objectives, challenges and the practical circumstances surrounding each matter. We work closely with our clients to understand their requirements, identify potential legal and commercial risks, and develop solutions that are legally sound, commercially viable and aligned with their business objectives.
           </p>
           <p>
-            We understand how economic, social and political issues affect operations because our lawyers have
-            navigated complex business and regulatory environments themselves — outstanding client service that has
-            withstood the test of geography, economy and time.
+            Our approach combines legal knowledge, professional experience, business understanding and practical problem-solving skills. We strive not merely to advise our clients on what the law provides, but to help them understand how legal principles can be effectively applied to address challenges, manage risks and achieve their business goals and objectives.
           </p>
         </div>
       </div>
