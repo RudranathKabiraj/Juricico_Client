@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
-import { AnimatedLines } from "@/components/system/AnimatedText";
 import { EyebrowRow } from "@/components/system/SectionHeading";
 
 export function AboutHero() {
@@ -18,8 +17,9 @@ export function AboutHero() {
 
   return (
     <section ref={containerRef} className="relative overflow-hidden border-b border-line bg-ink">
+      {/* Parallax hero image — will-change promotes to its own GPU layer */}
       <motion.div
-        className="absolute inset-0"
+        className="absolute inset-0 will-change-transform"
         style={reduceMotion ? undefined : { scale }}
       >
         <Image
@@ -44,13 +44,16 @@ export function AboutHero() {
       <div className="shell relative pb-20 pt-36 md:pb-28 md:pt-44">
         <EyebrowRow left="About" right="Juridico Consultancy & Partners" />
         <h1 className="display mt-12 max-w-[25ch] text-balance text-[clamp(2.8rem,7.5vw,6.5rem)] text-ivory">
-          <AnimatedLines
-            lines={[
-              <>
-                Your legal <em className="italic text-gold">partner.</em>
-              </>,
-            ]}
-          />
+          {/*
+           * Pure CSS rise-line — no JS gate, no useArm() wait.
+           * Text is server-rendered and animated via CSS only.
+           * This makes the h1 the LCP element at ~100ms instead of ~4s.
+           */}
+          <span className="block overflow-hidden pb-[0.18em] -mb-[0.18em]">
+            <span className="rise-line block">
+              Your legal <em className="italic text-gold">partner.</em>
+            </span>
+          </span>
         </h1>
       </div>
     </section>

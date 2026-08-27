@@ -118,7 +118,7 @@ export default function AboutPage() {
 
         <FadeIn className="marquee-hover mt-10 border-y border-line/10 relative z-10">
           <div
-            className="marquee-track flex w-max items-center animate-marquee py-6 md:py-8"
+            className="marquee-track flex w-max items-center animate-marquee py-6 md:py-8 will-change-transform"
             aria-label="Cities where Juridico operates"
           >
             {row.map((c, i) => (
