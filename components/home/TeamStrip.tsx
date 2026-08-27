@@ -41,6 +41,7 @@ export function Portrait({
           fill
           sizes={sizes}
           className="object-cover object-top transition-transform duration-700 ease-[var(--ease-precise)] group-hover:scale-[1.04]"
+          style={{ objectFit: "cover", objectPosition: "top" }}
         />
       ) : (
         <div className="absolute inset-0 grid-bg flex items-center justify-center bg-sand">

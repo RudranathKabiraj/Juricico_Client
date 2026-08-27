@@ -19,7 +19,7 @@ export function Hero() {
   return (
     <section ref={containerRef} className="relative flex min-h-svh flex-col overflow-hidden bg-ink">
       <motion.div
-        className="absolute inset-0"
+        className="absolute inset-0 will-change-transform"
         style={reduceMotion ? undefined : { scale }}
       >
         <Image
@@ -30,7 +30,7 @@ export function Hero() {
           sizes="100vw"
           quality={82}
           className="pointer-events-none select-none object-cover"
-          style={{ objectPosition: "50% 38%" }}
+          style={{ objectFit: "cover", objectPosition: "50% 38%" }}
         />
       </motion.div>
       <div

@@ -23,17 +23,15 @@ export function CtaBanner() {
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-12 top-1/2 hidden h-[34rem] w-[22rem] -translate-y-1/2 overflow-hidden select-none opacity-[0.03] xl:block"
+        className="pointer-events-none absolute -right-12 top-1/2 hidden -translate-y-1/2 select-none opacity-[0.03] xl:block"
       >
-        <div className="relative h-full w-[110rem]">
-          <Image
-            src="/logo-white.png"
-            alt="Juridico Logo"
-            fill
-            className="object-contain object-left"
-            sizes="(min-width: 1280px) 352px, 100vw"
-          />
-        </div>
+        <Image
+          src="/logo-white.png"
+          alt="Juridico Logo"
+          width={352}
+          height={128}
+          className="h-[34rem] w-auto object-contain"
+        />
       </div>
 
       <div className="shell relative grid gap-14 py-14 md:py-20 lg:grid-cols-[1.6fr_1fr] lg:gap-0">

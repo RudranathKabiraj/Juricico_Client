@@ -116,14 +116,15 @@ export function Locations() {
       <div className="absolute inset-0 z-0 pointer-events-auto overflow-hidden">
         <motion.div 
           style={reduceMotion ? undefined : { scale: mapScale }}
-          className="relative w-full h-full"
+          className="relative w-full h-full will-change-transform"
         >
           {/* Map background with optimized opacity and brightness filter */}
           <Image
             src="/india-map-realistic.webp"
             alt="India map background"
             fill
-            className="opacity-[0.14] md:opacity-[0.18] brightness-[0.6] pointer-events-none select-none"
+            className="opacity-[0.14] md:opacity-[0.18] brightness-[0.6] pointer-events-none select-none object-cover"
+            style={{ objectFit: "cover" }}
             priority
           />
 

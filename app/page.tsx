@@ -19,6 +19,16 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
+      {/* Preload optimized hero background image above-the-fold */}
+      <link
+        rel="preload"
+        as="image"
+        href="/_next/image?url=%2Fhero-columns-dusk.webp&w=1536&q=82"
+        imageSrcSet="/_next/image?url=%2Fhero-columns-dusk.webp&w=640&q=82 640w, /_next/image?url=%2Fhero-columns-dusk.webp&w=1080&q=82 1080w, /_next/image?url=%2Fhero-columns-dusk.webp&w=1536&q=82 1536w"
+        imageSizes="100vw"
+        fetchPriority="high"
+      />
+
       <Hero />
       <Intro />
       <Locations />
