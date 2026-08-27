@@ -29,11 +29,11 @@ export function TeamHero({ teamMembers }: TeamHeroProps) {
         style={reduceMotion ? undefined : { scale }}
       >
         <Image
-          src="/team-hero-bg.jpg"
-          alt=""
+          src="/team-hero-bg-new.jpg"
+          alt="Law firm interior hallway"
           fill
           priority
-          sizes="100vw"
+          sizes="(min-width: 1536px) 1536px, 100vw"
           className="pointer-events-none select-none object-cover opacity-35"
           style={{ objectPosition: "50% 50%" }}
         />

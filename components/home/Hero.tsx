@@ -5,7 +5,6 @@ import Image from "next/image";
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
 import { ArrowDownLeft, ArrowUpRight, Diamond } from "@/components/system/icons";
-import { AmbientParticles } from "@/components/system/AmbientParticles";
 
 export function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -24,7 +23,7 @@ export function Hero() {
         style={reduceMotion ? undefined : { scale }}
       >
         <Image
-          src="/hero-columns-dusk.jpg"
+          src="/hero-columns-dusk.webp"
           alt=""
           fill
           priority
@@ -42,7 +41,6 @@ export function Hero() {
             "radial-gradient(ellipse 46% 40% at 24% 64%, rgb(180 154 106 / 0.10), transparent 70%), linear-gradient(to bottom, rgb(11 11 10 / 0.80), rgb(11 11 10 / 0.42) 46%, rgb(11 11 10 / 0.94) 100%)",
         }}
       />
-      <AmbientParticles count={16} color="gold" opacity={0.18} sizeRange={[1.5, 3]} speedRange={[15, 28]} />
       <div aria-hidden className="pointer-events-none absolute inset-y-0 left-5 hidden w-px bg-line sm:left-8 lg:left-14 md:block" />
 
       <div className="shell relative z-10 flex flex-1 flex-col justify-end pb-10 pt-28 md:pt-32 md:pb-28">

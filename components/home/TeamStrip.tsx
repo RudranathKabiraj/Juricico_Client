@@ -7,7 +7,6 @@ import { cn } from "@/lib/utils";
 import { ArrowUpRight } from "@/components/system/icons";
 import { Reveal, RevealItem } from "@/components/system/Reveal";
 import { AnimatedLines } from "@/components/system/AnimatedText";
-import { AmbientParticles } from "@/components/system/AmbientParticles";
 
 function initials(name: string) {
   return name
@@ -65,7 +64,6 @@ export function TeamStrip() {
             "radial-gradient(ellipse 60% 50% at 20% 55%, rgba(180,154,106,0.08), transparent 70%), radial-gradient(ellipse 50% 45% at 80% 35%, rgba(140,115,80,0.06), transparent 65%)",
         }}
       />
-      <AmbientParticles count={14} color="gold" opacity={0.2} sizeRange={[1.5, 3.5]} speedRange={[15, 28]} />
       <div className="shell py-10 md:py-12">
         <div className="flex items-center gap-4 text-fog">
           <span className="label-sm tabular-nums">06</span>

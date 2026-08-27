@@ -31,7 +31,7 @@ export function CtaBanner() {
             alt="Juridico Logo"
             fill
             className="object-contain object-left"
-            priority
+            sizes="(min-width: 1280px) 352px, 100vw"
           />
         </div>
       </div>

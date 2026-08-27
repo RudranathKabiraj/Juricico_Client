@@ -20,7 +20,7 @@ export function ContactCityBg() {
         style={reduceMotion ? undefined : { scale }}
       >
         <Image
-          src="/contact-city-bg.jpg"
+          src="/contact-city-bg.webp"
           alt=""
           fill
           priority

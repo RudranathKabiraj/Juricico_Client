@@ -23,12 +23,12 @@ export function AboutHero() {
         style={reduceMotion ? undefined : { scale }}
       >
         <Image
-          src="/about-boardroom.jpg"
-          alt=""
+          src="/about-boardroom-new.jpg"
+          alt="Modern law firm boardroom"
           fill
           priority
-          sizes="100vw"
-          quality={82}
+          sizes="(min-width: 1536px) 1536px, 100vw"
+          quality={85}
           className="pointer-events-none select-none object-cover brightness-[0.55]"
           style={{ objectPosition: "50% 38%" }}
         />

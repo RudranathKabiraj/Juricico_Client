@@ -10,7 +10,7 @@ export const offices = [
     tel: "+919958259116",
     tag: "NEW DELHI",
     // Local image — loads instantly from Next.js public folder
-    staticMapUrl: "/map-mahavir-enclave.jpg",
+    staticMapUrl: "/map-mahavir-enclave.webp",
     gmapsSearch: "https://www.google.com/maps/search/?api=1&query=RZD-1A%2F5%2F25A+Mahavir+Enclave+New+Delhi+110045",
   },
   {
@@ -23,7 +23,7 @@ export const offices = [
     tel: "+919958259116",
     tag: "DISTRICT COURT",
     // Local image — loads instantly from Next.js public folder
-    staticMapUrl: "/map-dwarka-court.jpg",
+    staticMapUrl: "/map-dwarka-court.webp",
     gmapsSearch: "https://www.google.com/maps/search/?api=1&query=Dwarka+District+Court+Lawyers+Block+New+Delhi",
   },
   {
@@ -36,7 +36,7 @@ export const offices = [
     tel: "+919958259116",
     tag: "DISTRICT COURT",
     // Local image — loads instantly from Next.js public folder
-    staticMapUrl: "/map-saket-court.jpg",
+    staticMapUrl: "/map-saket-court.webp",
     gmapsSearch: "https://www.google.com/maps/search/?api=1&query=Saket+District+Court+Lawyers+Block+New+Delhi",
   },
 ] as const;

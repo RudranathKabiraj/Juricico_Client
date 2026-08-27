@@ -12,7 +12,7 @@ export const team: TeamMember[] = [
     slug: "prafulla-rocky",
     name: "Prafulla Rocky",
     role: "Managing Partner",
-    photo: "/team/prafulla-rocky.jpg",
+    photo: "/team/prafulla-rocky-hd.jpg",
     bio: [
       "Mr. Prafulla Rocky is a practising lawyer and Managing Partner at Juridico Consultancy & Partners, with over 12 years of professional experience across Intellectual Property, Contract Management, Corporate & Commercial Advisory, Compliance, Dispute Resolution and Litigation. His practice combines legal expertise with a strong understanding of business and commercial requirements, enabling him to provide practical, strategic and result-oriented legal solutions.",
       "He is a qualified Law Graduate, enrolled with the Bar Council of Delhi, and associated with the Delhi High Court Bar Association. Over the course of his professional journey, Mr. Rocky has advised and represented individuals, entrepreneurs, startups, businesses and corporate organisations on a broad spectrum of legal and commercial matters.",
@@ -45,7 +45,7 @@ export const team: TeamMember[] = [
     slug: "ravi-shankar-kumar",
     name: "Ravi Shankar Kumar",
     role: "Associate Partner",
-    photo: "/team/ravi-shankar.png",
+    photo: "/team/ravi-shankar-hd.jpg",
     bio: [
       "Mr. Ravi is a fellow member of the Institute of Company Secretary of India (ICSI). Mr. Ravi has completed his MBA in Finance from Amity University and also completed his B.Com with accounts (Honors) from Patna University.",
       "He has more than 7 year of experience in the NBFC sector in the field of Secretarial, legal, Finance, Fund Raising, NBFC registration & its related matters, RBI Compliances, Business Development, ESOP, Capital Structuring, Society/Trust Registration, Developing Business Plan, Budgeting, Setting up business model for on-lending, Hand holding & capacity building.",
@@ -64,7 +64,9 @@ export const team: TeamMember[] = [
     slug: "ambesh-tiwari",
     name: "Ambesh Tiwari",
     role: "Technology Partner",
-    photo: "/team/ambesh-tiwari.png",
+    photo: "/team/ambesh-tiwari-hd.jpg",
     bio: []
   }
 ];
+
+

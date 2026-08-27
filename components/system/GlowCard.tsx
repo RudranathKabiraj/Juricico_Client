@@ -22,10 +22,17 @@ export function GlowCard({
     const card = cardRef.current;
     if (!card) return;
 
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    setCoords({ x, y });
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+
+    window.requestAnimationFrame(() => {
+      const currentCard = cardRef.current;
+      if (!currentCard) return;
+      const rect = currentCard.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      setCoords({ x, y });
+    });
   };
 
   return (

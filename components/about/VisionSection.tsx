@@ -2,7 +2,6 @@
 
 import { Diamond } from "@/components/system/icons";
 import { ScrollIllumination } from "@/components/system/AnimatedText";
-import { AmbientParticles } from "@/components/system/AmbientParticles";
 import { LightRays } from "@/components/system/LightRays";
 
 export function VisionSection() {
@@ -16,13 +15,14 @@ export function VisionSection() {
             "radial-gradient(ellipse 55% 50% at 75% 30%, rgba(180,154,106,0.09), transparent 65%), radial-gradient(ellipse 45% 55% at 15% 70%, rgba(140,115,80,0.07), transparent 60%)",
         }}
       />
-      <div className="absolute inset-0 pointer-events-none opacity-[0.65] z-0">
+      <div className="absolute inset-0 pointer-events-none opacity-[0.85] z-0">
         <LightRays
           raysOrigin="top-center"
           raysColor="#b49a6a"
           raysSpeed={0.8}
           lightSpread={0.65}
-          rayLength={1.8}
+          rayLength={2.8}
+          fadeDistance={2.0}
           pulsating={true}
           followMouse={true}
           mouseInfluence={0.05}
@@ -30,7 +30,6 @@ export function VisionSection() {
           distortion={0.03}
         />
       </div>
-      <AmbientParticles count={14} color="gold" opacity={0.2} sizeRange={[1.5, 3.5]} speedRange={[15, 28]} />
       <div className="shell relative">
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
           <p className="label-sm flex items-center gap-3 text-gold">

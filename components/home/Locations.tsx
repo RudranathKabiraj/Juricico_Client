@@ -120,7 +120,7 @@ export function Locations() {
         >
           {/* Map background with optimized opacity and brightness filter */}
           <Image
-            src="/india-map-realistic.jpg"
+            src="/india-map-realistic.webp"
             alt="India map background"
             fill
             className="opacity-[0.14] md:opacity-[0.18] brightness-[0.6] pointer-events-none select-none"

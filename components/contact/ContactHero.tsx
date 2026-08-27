@@ -24,7 +24,7 @@ export function ContactHero() {
         style={reduceMotion ? undefined : { scale }}
       >
         <Image
-          src="/contact-hero-bg.jpg"
+          src="/contact-hero-bg.webp"
           alt=""
           fill
           priority

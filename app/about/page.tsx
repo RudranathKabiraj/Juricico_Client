@@ -4,7 +4,6 @@ import { VisionSection } from "@/components/about/VisionSection";
 import { TheFirmInteractive } from "@/components/about/TheFirmInteractive";
 import { SectionHeading } from "@/components/system/SectionHeading";
 import { FadeIn } from "@/components/system/Reveal";
-import { AmbientParticles } from "@/components/system/AmbientParticles";
 import { CtaBanner } from "@/components/home/CtaBanner";
 import { cities } from "@/content/offices";
 
@@ -36,22 +35,7 @@ export default function AboutPage() {
 
       {/* Clientele Section: Ultra-Premium Light Typographic Ledger */}
       <section className="relative overflow-hidden bg-ivory text-ink border-y border-line-dark/10 py-24 md:py-36">
-        {/* Dynamic Moving Auroral Gradient blobs (Light Theme) */}
-        <style dangerouslySetInnerHTML={{__html: `
-          @keyframes glow-float-client-1 {
-            0% { transform: translate(0px, 0px) scale(1) rotate(0deg); opacity: 0.65; }
-            33% { transform: translate(120px, -80px) scale(1.2) rotate(120deg); opacity: 0.9; }
-            66% { transform: translate(-80px, 60px) scale(0.85) rotate(240deg); opacity: 0.55; }
-            100% { transform: translate(0px, 0px) scale(1) rotate(360deg); opacity: 0.65; }
-          }
-          @keyframes glow-float-client-2 {
-            0% { transform: translate(0px, 0px) scale(1.1) rotate(0deg); opacity: 0.75; }
-            50% { transform: translate(-100px, 80px) scale(0.85) rotate(-180deg); opacity: 0.5; }
-            100% { transform: translate(0px, 0px) scale(1.1) rotate(-360deg); opacity: 0.75; }
-          }
-          .animate-glow-client-1 { animation: glow-float-client-1 16s infinite ease-in-out; }
-          .animate-glow-client-2 { animation: glow-float-client-2 20s infinite ease-in-out; }
-        `}} />
+        {/* Gradient blob backgrounds — keyframes in globals.css */}
 
         {/* Background radial spotlight and dynamic ambient particles */}
         <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
@@ -72,7 +56,6 @@ export default function AboutPage() {
             }}
           />
         </div>
-        <AmbientParticles count={8} color="bronze" opacity={0.06} sizeRange={[1, 2.5]} speedRange={[10, 18]} />
         <div className="shell relative z-10">
           <SectionHeading index="02" eyebrow="Clientele" dark={false} />
           
@@ -110,22 +93,7 @@ export default function AboutPage() {
 
       {/* Presence: Dynamic Moving Gradients (Dark Theme) */}
       <section className="relative overflow-hidden bg-[#0c0c0b] text-ivory pb-12 md:pb-16 border-t border-line/10">
-        {/* Dynamic Moving Auroral Gradient blobs */}
-        <style dangerouslySetInnerHTML={{__html: `
-          @keyframes glow-float-presence-1 {
-            0% { transform: translate(0px, 0px) scale(1) rotate(0deg); opacity: 0.7; }
-            33% { transform: translate(60px, -40px) scale(1.15); opacity: 0.95; }
-            66% { transform: translate(-30px, 30px) scale(0.9); opacity: 0.6; }
-            100% { transform: translate(0px, 0px) scale(1) rotate(360deg); opacity: 0.7; }
-          }
-          @keyframes glow-float-presence-2 {
-            0% { transform: translate(0px, 0px) scale(1.1) rotate(0deg); opacity: 0.8; }
-            50% { transform: translate(-50px, 40px) scale(0.85); opacity: 0.5; }
-            100% { transform: translate(0px, 0px) scale(1.1) rotate(-360deg); opacity: 0.8; }
-          }
-          .animate-glow-presence-1 { animation: glow-float-presence-1 25s infinite ease-in-out; }
-          .animate-glow-presence-2 { animation: glow-float-presence-2 30s infinite ease-in-out; }
-        `}} />
+        {/* Gradient blob backgrounds — keyframes in globals.css */}
 
         {/* Background radial spotlight and dynamic ambient particles */}
         <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
@@ -146,7 +114,6 @@ export default function AboutPage() {
             }}
           />
         </div>
-        <AmbientParticles count={8} color="gold" opacity={0.08} sizeRange={[1, 2.5]} speedRange={[10, 18]} />
         
         <div className="shell pt-24 md:pt-32 relative z-10">
           <SectionHeading index="03" eyebrow="Presence" dark={true} />

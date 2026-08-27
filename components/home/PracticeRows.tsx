@@ -6,7 +6,6 @@ import { practices } from "@/content/practices";
 import { ArrowUpRight } from "@/components/system/icons";
 import { PracticeMotif } from "@/components/backgrounds/PracticeMotif";
 import { Reveal, RevealItem } from "@/components/system/Reveal";
-import { AmbientParticles } from "@/components/system/AmbientParticles";
 import { Skeleton, PracticeRowSkeleton } from "@/components/system/Skeleton";
 import { cn } from "@/lib/utils";
 
@@ -15,6 +14,7 @@ export function PracticeRows({ heading = true, demo = false }: { heading?: boole
   const [showSkeleton, setShowSkeleton] = useState(demo);
 
   useEffect(() => {
+    let ticking = false;
     // Only track scroll center on mobile/tablet viewports
     const handleScroll = () => {
       if (window.innerWidth >= 1024) {
@@ -22,27 +22,33 @@ export function PracticeRows({ heading = true, demo = false }: { heading?: boole
         return;
       }
 
-      const rows = document.querySelectorAll("[data-practice-row]");
-      let closestRowId: string | null = null;
-      let minDistance = Infinity;
-      const viewportCenter = window.innerHeight / 2;
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const rows = document.querySelectorAll("[data-practice-row]");
+          let closestRowId: string | null = null;
+          let minDistance = Infinity;
+          const viewportCenter = window.innerHeight / 2;
 
-      rows.forEach((row) => {
-        const rect = row.getBoundingClientRect();
-        const rowCenter = rect.top + rect.height / 2;
-        const distance = Math.abs(rowCenter - viewportCenter);
+          rows.forEach((row) => {
+            const rect = row.getBoundingClientRect();
+            const rowCenter = rect.top + rect.height / 2;
+            const distance = Math.abs(rowCenter - viewportCenter);
 
-        if (distance < minDistance) {
-          minDistance = distance;
-          closestRowId = row.getAttribute("data-practice-row");
-        }
-      });
+            if (distance < minDistance) {
+              minDistance = distance;
+              closestRowId = row.getAttribute("data-practice-row");
+            }
+          });
 
-      // Activate if the row is within 150px of the vertical center of the screen
-      if (minDistance < 150) {
-        setActiveMobileIndex(closestRowId);
-      } else {
-        setActiveMobileIndex(null);
+          // Activate if the row is within 150px of the vertical center of the screen
+          if (minDistance < 150) {
+            setActiveMobileIndex(closestRowId);
+          } else {
+            setActiveMobileIndex(null);
+          }
+          ticking = false;
+        });
+        ticking = true;
       }
     };
 
@@ -104,7 +110,6 @@ export function PracticeRows({ heading = true, demo = false }: { heading?: boole
             "radial-gradient(ellipse 65% 55% at 30% 40%, rgba(180,154,106,0.10), transparent 70%), radial-gradient(ellipse 50% 50% at 75% 65%, rgba(140,115,80,0.07), transparent 65%)",
         }}
       />
-      <AmbientParticles count={12} color="bronze" opacity={0.18} sizeRange={[1.5, 3.5]} speedRange={[18, 32]} />
       <div className="shell py-10 md:py-12">
         {heading ? (
           <div className="mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">

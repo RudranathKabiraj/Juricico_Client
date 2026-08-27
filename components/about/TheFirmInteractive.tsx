@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { FadeIn } from "@/components/system/Reveal";
-import { AmbientParticles } from "@/components/system/AmbientParticles";
 
 type TabContent = {
   id: string;
@@ -45,21 +44,7 @@ export function TheFirmInteractive() {
   return (
     <section className="relative overflow-hidden bg-ivory text-ink border-b border-line-dark/10">
       {/* Dynamic Moving Auroral Gradient blobs (Option 2/3 upgrade) */}
-      <style dangerouslySetInnerHTML={{__html: `
-        @keyframes glow-float-1 {
-          0% { transform: translate(0px, 0px) scale(1) rotate(0deg); opacity: 0.65; }
-          33% { transform: translate(120px, -80px) scale(1.2) rotate(120deg); opacity: 0.9; }
-          66% { transform: translate(-80px, 60px) scale(0.85) rotate(240deg); opacity: 0.55; }
-          100% { transform: translate(0px, 0px) scale(1) rotate(360deg); opacity: 0.65; }
-        }
-        @keyframes glow-float-2 {
-          0% { transform: translate(0px, 0px) scale(1.1) rotate(0deg); opacity: 0.75; }
-          50% { transform: translate(-100px, 80px) scale(0.85) rotate(-180deg); opacity: 0.5; }
-          100% { transform: translate(0px, 0px) scale(1.1) rotate(-360deg); opacity: 0.75; }
-        }
-        .animate-glow-1 { animation: glow-float-1 16s infinite ease-in-out; }
-        .animate-glow-2 { animation: glow-float-2 20s infinite ease-in-out; }
-      `}} />
+
 
       {/* Background radial spotlight and dynamic ambient particles */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
@@ -80,7 +65,6 @@ export function TheFirmInteractive() {
           }}
         />
       </div>
-      <AmbientParticles count={8} color="bronze" opacity={0.06} sizeRange={[1.5, 3]} speedRange={[8, 16]} />
 
       <div className="shell relative z-10 py-24 md:py-36">
         <div className="grid gap-16 lg:grid-cols-[400px_1fr] lg:gap-24">
