@@ -266,7 +266,7 @@
   html.pre-loading .rise-line,
   html.pre-loading .rise,
   html.pre-loading .rise-down {
-    animation-delay: 4s !important;
+    animation-delay: 0.5s !important;
   }
 
   .page-enter {
@@ -337,11 +337,11 @@
   html.pre-loading .rise-line,
   html.pre-loading .rise,
   html.pre-loading .rise-down {
-    animation-delay: 1.15s !important;
+    animation-delay: 0.3s !important;
   }
 
   .pre-autohide {
-    animation: pre-exit-up 0.55s cubic-bezier(0.76, 0, 0.24, 1) 1.05s forwards;
+    animation: pre-exit-up 0.4s cubic-bezier(0.76, 0, 0.24, 1) 0.25s forwards;
   }
 }
 

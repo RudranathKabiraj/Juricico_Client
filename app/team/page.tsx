@@ -12,22 +12,21 @@ export const metadata: Metadata = {
 };
 
 export default function TeamPage() {
-  // Preload the first team member portrait for LCP
-  const firstPhoto = team.find((m) => m.photo)?.photo;
-
   return (
     <>
-      {/* Preload LCP candidate: first visible team portrait */}
-      {firstPhoto && (
-        <link
-          rel="preload"
-          as="image"
-          href={`/_next/image?url=${encodeURIComponent(firstPhoto)}&w=828&q=85`}
-          imageSrcSet={`/_next/image?url=${encodeURIComponent(firstPhoto)}&w=640&q=85 640w, /_next/image?url=${encodeURIComponent(firstPhoto)}&w=828&q=85 828w, /_next/image?url=${encodeURIComponent(firstPhoto)}&w=1080&q=85 1080w`}
-          imageSizes="(max-width: 640px) 90vw, (max-width: 1024px) 85vw, 420px"
-          fetchPriority="high"
-        />
-      )}
+      {/*
+       * Preload the hero background — this is the LCP image on both desktop and mobile.
+       * We serve the optimised Next.js image URL directly so the browser's
+       * preload scanner can start the fetch during HTML parsing, before JS hydrates.
+       */}
+      <link
+        rel="preload"
+        as="image"
+        href="/_next/image?url=%2Fteam-hero-bg-new.jpg&w=1536&q=85"
+        imageSrcSet="/_next/image?url=%2Fteam-hero-bg-new.jpg&w=640&q=85 640w, /_next/image?url=%2Fteam-hero-bg-new.jpg&w=1080&q=85 1080w, /_next/image?url=%2Fteam-hero-bg-new.jpg&w=1536&q=85 1536w"
+        imageSizes="100vw"
+        fetchPriority="high"
+      />
 
       <TeamHero teamMembers={team} />
 

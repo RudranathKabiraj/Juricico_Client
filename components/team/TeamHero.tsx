@@ -1,9 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { Fragment, useRef } from "react";
+import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { AnimatedLines } from "@/components/system/AnimatedText";
 import { EyebrowRow } from "@/components/system/SectionHeading";
 import { FadeIn } from "@/components/system/Reveal";
 
@@ -52,14 +51,15 @@ export function TeamHero({ teamMembers }: TeamHeroProps) {
       <div className="shell relative z-10 pb-20 pt-36 md:pb-28 md:pt-44">
         <EyebrowRow left="Team" right="Counsel & Counselors" />
         <h1 className="display mt-12 max-w-[16ch] text-balance text-[clamp(2.8rem,7vw,6.25rem)] text-ivory">
-          <AnimatedLines
-            lines={[
-              <Fragment key="line-1">People behind</Fragment>,
-              <Fragment key="line-2">
-                the <em className="italic text-gold">counsel.</em>
-              </Fragment>,
-            ]}
-          />
+          {/* Pure CSS animation — no JS gate — text is LCP-visible immediately on first paint */}
+          <span className="block overflow-hidden pb-[0.18em] -mb-[0.18em]">
+            <span className="rise-line block">People behind</span>
+          </span>
+          <span className="block overflow-hidden pb-[0.18em] -mb-[0.18em]">
+            <span className="rise-line block" style={{ animationDelay: "0.08s" }}>
+              the <em className="italic text-gold">counsel.</em>
+            </span>
+          </span>
         </h1>
         <FadeIn delay={0.2}>
           <p className="mt-10 max-w-3xl text-[15px] leading-relaxed text-bone/75">
