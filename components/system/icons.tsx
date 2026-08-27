@@ -6,7 +6,7 @@ export function JLogo({ className, dark = true }: { className?: string; dark?: b
     <Image
       src="/logo-white.png"
       alt="J"
-      width={18}
+      width={49}
       height={18}
       className={`h-4.5 w-auto object-contain inline-block align-middle ${!dark ? "brightness-0 opacity-80" : "opacity-90"} ${className ?? ""}`}
     />
