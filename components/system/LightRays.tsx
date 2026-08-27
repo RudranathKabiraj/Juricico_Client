@@ -127,10 +127,16 @@ export function LightRays({
 
       if (!containerRef.current) return;
 
-      const renderer = new Renderer({
-        dpr: Math.min(window.devicePixelRatio, 1.25),
-        alpha: true,
-      });
+      let renderer: InstanceType<typeof Renderer>;
+      try {
+        renderer = new Renderer({
+          dpr: Math.min(window.devicePixelRatio, 1.25),
+          alpha: true,
+        });
+      } catch {
+        // WebGL not supported (headless browser, incognito with hardware acceleration disabled)
+        return;
+      }
       rendererRef.current = renderer;
 
       const gl = renderer.gl;
@@ -354,7 +360,9 @@ void main() {
       };
     };
 
-    initializeWebGL();
+    initializeWebGL().catch(() => {
+      // Silently ignore WebGL init failures (e.g. headless browsers, no GPU)
+    });
 
     return () => {
       if (cleanupFunctionRef.current) {

@@ -45,9 +45,9 @@ export function VisionSection() {
           <p className="label-sm flex items-center justify-center gap-3 text-gold">
             <Diamond /> Our Commitment
           </p>
-          <h3 className="display mt-10 text-[clamp(1.5rem,3.2vw,2.5rem)] text-ivory">
+          <h2 className="display mt-10 text-[clamp(1.5rem,3.2vw,2.5rem)] text-ivory">
             We strive to be a one-stop legal, corporate and management advisory partner for our clients.
-          </h3>
+          </h2>
           <p className="mx-auto mt-8 max-w-3xl text-[15px] leading-relaxed text-bone/75">
             Whether you are establishing a business, entering into a transaction, managing regulatory requirements, protecting intellectual property, recovering outstanding dues or resolving a complex dispute, <strong className="text-ivory">Juridico Consultancy & Partners</strong> is committed to providing strategic legal solutions tailored to your requirements.
           </p>

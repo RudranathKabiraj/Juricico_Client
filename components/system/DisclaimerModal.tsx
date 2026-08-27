@@ -12,9 +12,7 @@ export function DisclaimerModal() {
       setIsOpen(true);
       // Wait a brief moment to ensure Lenis has loaded, then lock scrolling
       setTimeout(() => {
-        if ((window as any).lenis) {
-          (window as any).lenis.stop();
-        }
+        (window as any).lenis?.stop();
       }, 100);
     }
   }, []);
@@ -22,10 +20,7 @@ export function DisclaimerModal() {
   const handleAgree = () => {
     setIsOpen(false);
     localStorage.setItem("juridico_disclaimer_accepted", "true");
-    // Unlock scrolling
-    if ((window as any).lenis) {
-      (window as any).lenis.start();
-    }
+    (window as any).lenis?.start();
   };
 
   const handleDisagree = () => {
@@ -36,12 +31,17 @@ export function DisclaimerModal() {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-[#0b0b0a]/85 p-4 backdrop-blur-md">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="disclaimer-title"
+      className="fixed inset-0 z-[99999] flex items-center justify-center bg-[#0b0b0a]/85 p-4 backdrop-blur-md"
+    >
       <div className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden border border-line-strong bg-[#131210] shadow-2xl md:max-h-[85vh]">
         
         {/* Compliance Header */}
         <div className="bg-[#b91c1c] py-4 text-center">
-          <h2 className="font-display text-lg font-semibold tracking-wider text-white uppercase">
+          <h2 id="disclaimer-title" className="font-display text-lg font-semibold tracking-wider text-white uppercase">
             Disclaimer
           </h2>
         </div>

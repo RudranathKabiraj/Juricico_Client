@@ -22,31 +22,33 @@ export default function AboutPage() {
     { name: "Perfect Internet Pricate Limited", sector: "Digital Infrastructure" },
     { name: "Apace Internet Private Limited", sector: "Telecommunications" },
     { name: "Apex-Tech Placement Consultants Private Limited", sector: "Enterprise Staffing" },
-    { name: "Vasudhaiva Kutumbakam Software Solutions Private Limited", sector: "Software Systems" }
+    { name: "Vasudhaiva Kutumbakam Software Solutions Private Limited", sector: "Software Systems" },
   ];
 
   return (
     <>
+      {/* Preload above-fold hero image: must match Next.js Image optimized URL */}
+      <link
+        rel="preload"
+        as="image"
+        href="/_next/image?url=%2Fabout-boardroom-new.jpg&w=1536&q=85"
+        imageSrcSet="/_next/image?url=%2Fabout-boardroom-new.jpg&w=640&q=85 640w, /_next/image?url=%2Fabout-boardroom-new.jpg&w=1080&q=85 1080w, /_next/image?url=%2Fabout-boardroom-new.jpg&w=1536&q=85 1536w"
+        imageSizes="100vw"
+        fetchPriority="high"
+      />
+
       <AboutHero />
 
       <TheFirmInteractive />
 
       <VisionSection />
 
-      {/* Clientele Section: Ultra-Premium Light Typographic Ledger */}
+      {/* Clientele Section */}
       <section className="relative overflow-hidden bg-ivory text-ink border-y border-line-dark/10 py-24 md:py-36">
         {/* Gradient blob backgrounds — keyframes in globals.css */}
-
-        {/* Background radial spotlight and dynamic ambient particles */}
         <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-          {/* Blob 1: Top Right Rich Gold Sand */}
-          <div 
-            className="absolute -top-[15%] -right-[5%] w-[550px] h-[550px] rounded-full bg-[rgba(196,168,131,0.48)] blur-[120px] animate-glow-client-1 pointer-events-none" 
-          />
-          {/* Blob 2: Bottom Left Soft Bronze Champagne */}
-          <div 
-            className="absolute -bottom-[15%] -left-[5%] w-[650px] h-[650px] rounded-full bg-[rgba(173,148,114,0.36)] blur-[130px] animate-glow-client-2 pointer-events-none" 
-          />
+          <div className="absolute -top-[15%] -right-[5%] w-[550px] h-[550px] rounded-full bg-[rgba(196,168,131,0.48)] blur-[120px] animate-glow-client-1 pointer-events-none will-change-transform" />
+          <div className="absolute -bottom-[15%] -left-[5%] w-[650px] h-[650px] rounded-full bg-[rgba(173,148,114,0.36)] blur-[130px] animate-glow-client-2 pointer-events-none will-change-transform" />
           <div
             aria-hidden
             className="absolute inset-0"
@@ -58,7 +60,7 @@ export default function AboutPage() {
         </div>
         <div className="shell relative z-10">
           <SectionHeading index="02" eyebrow="Clientele" dark={false} />
-          
+
           <div className="mt-16 grid gap-16 lg:grid-cols-[380px_1fr] lg:gap-24">
             <div>
               <h2 className="display text-balance text-[clamp(2.4rem,4.5vw,3.8rem)] text-ink leading-[1.1]">
@@ -69,7 +71,7 @@ export default function AboutPage() {
                 We represent a diverse group of startups, corporations, and technology providers, ensuring precise execution and strategic guidance.
               </p>
             </div>
-            
+
             <div className="divide-y divide-line-dark/10 border-y border-line-dark/10">
               {clients.map((client, idx) => (
                 <FadeIn key={client.name} delay={idx * 0.05}>
@@ -91,20 +93,12 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Presence: Dynamic Moving Gradients (Dark Theme) */}
+      {/* Presence Section */}
       <section className="relative overflow-hidden bg-[#0c0c0b] text-ivory pb-12 md:pb-16 border-t border-line/10">
         {/* Gradient blob backgrounds — keyframes in globals.css */}
-
-        {/* Background radial spotlight and dynamic ambient particles */}
         <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-          {/* Blob 1: Top Right Gold */}
-          <div 
-            className="absolute -top-[20%] -right-[10%] w-[500px] h-[500px] rounded-full bg-[rgba(180,154,106,0.07)] blur-[130px] animate-glow-presence-1 pointer-events-none" 
-          />
-          {/* Blob 2: Bottom Left Champagne */}
-          <div 
-            className="absolute -bottom-[20%] -left-[10%] w-[600px] h-[600px] rounded-full bg-[rgba(140,115,80,0.05)] blur-[140px] animate-glow-presence-2 pointer-events-none" 
-          />
+          <div className="absolute -top-[20%] -right-[10%] w-[500px] h-[500px] rounded-full bg-[rgba(180,154,106,0.07)] blur-[130px] animate-glow-presence-1 pointer-events-none will-change-transform" />
+          <div className="absolute -bottom-[20%] -left-[10%] w-[600px] h-[600px] rounded-full bg-[rgba(140,115,80,0.05)] blur-[140px] animate-glow-presence-2 pointer-events-none will-change-transform" />
           <div
             aria-hidden
             className="absolute inset-0"
@@ -114,7 +108,7 @@ export default function AboutPage() {
             }}
           />
         </div>
-        
+
         <div className="shell pt-24 md:pt-32 relative z-10">
           <SectionHeading index="03" eyebrow="Presence" dark={true} />
           <h2 className="display mt-4 max-w-[20ch] text-balance text-[clamp(2rem,4vw,3.5rem)] text-ivory">
@@ -129,9 +123,7 @@ export default function AboutPage() {
           >
             {row.map((c, i) => (
               <span key={i} aria-hidden={i >= cities.length} className="flex items-center">
-                <span
-                  className="display whitespace-nowrap px-6 text-[clamp(1.8rem,4vw,3.5rem)] uppercase tracking-[0.02em] text-ivory/90 transition-colors duration-500 hover:text-gold md:px-10"
-                >
+                <span className="display whitespace-nowrap px-6 text-[clamp(1.8rem,4vw,3.5rem)] uppercase tracking-[0.02em] text-ivory/90 transition-colors duration-500 hover:text-gold md:px-10">
                   {c.name}
                 </span>
                 <span aria-hidden className="inline-block h-1.5 w-1.5 rotate-45 bg-gold/70" />
@@ -140,6 +132,7 @@ export default function AboutPage() {
           </div>
         </FadeIn>
       </section>
+
       <CtaBanner />
     </>
   );

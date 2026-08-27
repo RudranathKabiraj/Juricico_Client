@@ -131,12 +131,13 @@ export function FloatingContactDial() {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label={item.label}
                 className="block focus:outline-none"
               >
                 {buttonContent}
               </a>
             ) : (
-              <Link href={item.href} className="block focus:outline-none">
+              <Link href={item.href} aria-label={item.label} className="block focus:outline-none">
                 {buttonContent}
               </Link>
             )}

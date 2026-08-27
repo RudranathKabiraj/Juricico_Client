@@ -138,7 +138,7 @@ export function TeamListInteractive({ teamMembers }: TeamListInteractiveProps) {
 
                 <a
                   href="/appointment"
-                  className="group mt-10 inline-flex items-center gap-2.5 label-sm text-gold link-line w-fit cursor-pointer transition-colors hover:text-ivory"
+                  className="group mt-6 inline-flex items-center gap-2.5 label-sm text-gold link-line w-fit cursor-pointer transition-colors hover:text-ivory py-3"
                 >
                   Consult with {member.name.split(" ")[0]}
                   <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-x-1.5 group-hover:-translate-y-1.5" />

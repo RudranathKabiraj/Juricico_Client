@@ -50,11 +50,11 @@ export function TheFirmInteractive() {
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         {/* Blob 1: Top Right Rich Gold Sand (Darkened) */}
         <div 
-          className="absolute -top-[15%] -right-[5%] w-[550px] h-[550px] rounded-full bg-[rgba(196,168,131,0.48)] blur-[120px] animate-glow-1 pointer-events-none" 
+          className="absolute -top-[15%] -right-[5%] w-[550px] h-[550px] rounded-full bg-[rgba(196,168,131,0.48)] blur-[120px] animate-glow-1 pointer-events-none will-change-transform" 
         />
         {/* Blob 2: Bottom Left Soft Bronze Champagne (Darkened) */}
         <div 
-          className="absolute -bottom-[15%] -left-[5%] w-[650px] h-[650px] rounded-full bg-[rgba(173,148,114,0.36)] blur-[130px] animate-glow-2 pointer-events-none" 
+          className="absolute -bottom-[15%] -left-[5%] w-[650px] h-[650px] rounded-full bg-[rgba(173,148,114,0.36)] blur-[130px] animate-glow-2 pointer-events-none will-change-transform" 
         />
         <div
           aria-hidden

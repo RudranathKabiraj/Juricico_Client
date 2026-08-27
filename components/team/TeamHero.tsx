@@ -70,9 +70,9 @@ export function TeamHero({ teamMembers }: TeamHeroProps) {
           </p>
         </FadeIn>
 
-        <nav aria-label="Team members" className="mt-12 flex flex-wrap gap-x-8 gap-y-3">
+        <nav aria-label="Team members" className="mt-12 flex flex-wrap gap-x-6 gap-y-1">
           {teamMembers.map((m) => (
-            <a key={m.slug} href={`#${m.slug}`} className="label-sm link-line text-fog hover:text-gold transition-colors">
+            <a key={m.slug} href={`#${m.slug}`} className="label-sm link-line text-fog hover:text-gold transition-colors py-3 px-1 inline-block">
               {m.name}
             </a>
           ))}

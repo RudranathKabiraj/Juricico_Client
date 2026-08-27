@@ -525,9 +525,9 @@
   50%  { transform: translate(80px, -60px) scale(1.15) rotate(90deg); opacity: 0.85; }
   100% { transform: translate(0px, 0px)    scale(0.9)  rotate(360deg); opacity: 0.5; }
 }
-.animate-team-glow-1 { animation: team-glow-1 20s infinite ease-in-out; }
-.animate-team-glow-2 { animation: team-glow-2 24s infinite ease-in-out; }
-.animate-team-glow-3 { animation: team-glow-3 28s infinite ease-in-out; }
+.animate-team-glow-1 { animation: team-glow-1 20s infinite ease-in-out; will-change: transform; }
+.animate-team-glow-2 { animation: team-glow-2 24s infinite ease-in-out; will-change: transform; }
+.animate-team-glow-3 { animation: team-glow-3 28s infinite ease-in-out; will-change: transform; }
 
 /* ── About / Firm section glow animations ───────────── */
 @keyframes glow-float-1 {
@@ -541,8 +541,8 @@
   50%  { transform: translate(-100px, 80px) scale(0.85) rotate(-180deg); opacity: 0.5; }
   100% { transform: translate(0px, 0px)     scale(1.1)  rotate(-360deg); opacity: 0.75; }
 }
-.animate-glow-1 { animation: glow-float-1 16s infinite ease-in-out; }
-.animate-glow-2 { animation: glow-float-2 20s infinite ease-in-out; }
+.animate-glow-1 { animation: glow-float-1 16s infinite ease-in-out; will-change: transform; }
+.animate-glow-2 { animation: glow-float-2 20s infinite ease-in-out; will-change: transform; }
 
 /* ── Clientele section glow animations ──────────────── */
 @keyframes glow-float-client-1 {
@@ -556,8 +556,8 @@
   50%  { transform: translate(-100px, 80px) scale(0.85) rotate(-180deg); opacity: 0.5; }
   100% { transform: translate(0px, 0px)     scale(1.1)  rotate(-360deg); opacity: 0.75; }
 }
-.animate-glow-client-1 { animation: glow-float-client-1 16s infinite ease-in-out; }
-.animate-glow-client-2 { animation: glow-float-client-2 20s infinite ease-in-out; }
+.animate-glow-client-1 { animation: glow-float-client-1 16s infinite ease-in-out; will-change: transform; }
+.animate-glow-client-2 { animation: glow-float-client-2 20s infinite ease-in-out; will-change: transform; }
 
 /* ── Presence section glow animations ───────────────── */
 @keyframes glow-float-presence-1 {
@@ -571,5 +571,5 @@
   50%  { transform: translate(-50px, 40px) scale(0.85);                opacity: 0.5; }
   100% { transform: translate(0px, 0px)    scale(1.1)  rotate(-360deg); opacity: 0.8; }
 }
-.animate-glow-presence-1 { animation: glow-float-presence-1 25s infinite ease-in-out; }
-.animate-glow-presence-2 { animation: glow-float-presence-2 30s infinite ease-in-out; }
+.animate-glow-presence-1 { animation: glow-float-presence-1 25s infinite ease-in-out; will-change: transform; }
+.animate-glow-presence-2 { animation: glow-float-presence-2 30s infinite ease-in-out; will-change: transform; }

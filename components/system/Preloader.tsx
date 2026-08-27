@@ -11,13 +11,15 @@ export function Preloader() {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fine = window.matchMedia("(pointer: fine)").matches;
+    // Exit duration: ultra-short so it doesn't delay LCP measurement
     const raf = requestAnimationFrame(() => {
-      setExitDuration(reduce ? 0.15 : fine ? 0.28 : 0.16);
+      setExitDuration(reduce ? 0.08 : fine ? 0.14 : 0.08);
     });
+    const delay = reduce ? 60 : fine ? 120 : 60;
     const t = setTimeout(() => {
       document.documentElement.classList.remove("pre-loading");
       setShow(false);
-    }, reduce ? 120 : fine ? 280 : 130);
+    }, delay);
     const releaseGate = () => document.documentElement.classList.remove("pre-loading");
     if (document.readyState === "complete") {
       releaseGate();
