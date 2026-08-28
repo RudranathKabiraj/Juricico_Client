@@ -23,7 +23,7 @@ export function CtaBanner() {
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-12 top-1/2 hidden -translate-y-1/2 select-none opacity-[0.03] xl:block"
+        className="pointer-events-none absolute right-0 top-1/2 hidden -translate-y-1/2 translate-x-[75%] select-none opacity-[0.03] xl:block"
       >
         <Image
           src="/logo-white.png"
