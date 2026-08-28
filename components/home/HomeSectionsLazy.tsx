@@ -18,13 +18,21 @@ interface SectionEntry {
   props?: Record<string, any>;
 }
 
+interface LazyBlockProps {
+  factory: () => Promise<{ default: ComponentType<any> } | Record<string, ComponentType<any>>>;
+  exportName?: string;
+  fallbackHeight: string;
+  rootMargin?: string;
+  props?: Record<string, any>;
+}
+
 function LazyBlock({
   factory,
   exportName,
   fallbackHeight,
   rootMargin = "300px 0px",
   props,
-}: SectionEntry) {
+}: LazyBlockProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [Comp, setComp] = useState<ComponentType<any> | null>(null);
 
@@ -111,8 +119,8 @@ const SECTIONS: SectionEntry[] = [
 export function HomeSectionsLazy() {
   return (
     <>
-      {SECTIONS.map((s) => (
-        <LazyBlock key={s.key} {...s} />
+      {SECTIONS.map(({ key, ...sectionProps }) => (
+        <LazyBlock key={key} {...sectionProps} />
       ))}
     </>
   );
