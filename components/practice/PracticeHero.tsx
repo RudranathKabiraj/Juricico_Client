@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
-import Image from "next/image";
 import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
 import { EyebrowRow } from "@/components/system/SectionHeading";
 import { AnimatedLines } from "@/components/system/AnimatedText";
@@ -47,14 +46,13 @@ export function PracticeHero({
             className="absolute inset-0"
             style={reduceMotion ? undefined : { scale }}
           >
-            <Image
+            <img
               src={image}
               alt=""
-              fill
-              priority
-              sizes="100vw"
-              quality={75}
-              className="pointer-events-none select-none object-cover opacity-40"
+              loading="eager"
+              // @ts-ignore
+              fetchpriority="high"
+              className="pointer-events-none select-none object-cover opacity-40 absolute inset-0 w-full h-full"
               style={{ objectPosition: "50% 45%" }}
             />
           </motion.div>
