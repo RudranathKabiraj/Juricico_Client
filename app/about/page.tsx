@@ -64,7 +64,7 @@ export default function AboutPage() {
           <SectionHeading index="02" eyebrow="Clientele" dark={false} />
 
           <div className="mt-16 grid gap-16 lg:grid-cols-[380px_1fr] lg:gap-24">
-            <div>
+            <FadeIn>
               <h2 className="display text-balance text-[clamp(2.4rem,4.5vw,3.8rem)] text-ink leading-[1.1]">
                 Trusted by <br className="hidden lg:block" />
                 reputable <span className="italic text-bronze">firms.</span>
@@ -72,7 +72,7 @@ export default function AboutPage() {
               <p className="mt-6 text-[15px] leading-relaxed text-smoke max-w-md">
                 We represent a diverse group of startups, corporations, and technology providers, ensuring precise execution and strategic guidance.
               </p>
-            </div>
+            </FadeIn>
 
             <div className="divide-y divide-line-dark/10 border-y border-line-dark/10">
               {clients.map((client, idx) => (
@@ -114,9 +114,11 @@ export default function AboutPage() {
 
         <div className="shell pt-8 md:pt-10 relative z-10">
           <SectionHeading index="03" eyebrow="Presence" dark={true} />
-          <h2 className="display mt-4 max-w-[20ch] text-balance text-[clamp(2rem,4vw,3.5rem)] text-ivory">
-            Serving eight major cities <span className="italic text-gold">across India.</span>
-          </h2>
+          <FadeIn>
+            <h2 className="display mt-4 max-w-[20ch] text-balance text-[clamp(2rem,4vw,3.5rem)] text-ivory">
+              Serving eight major cities <span className="italic text-gold">across India.</span>
+            </h2>
+          </FadeIn>
         </div>
 
         <FadeIn className="marquee-hover mt-5 border-y border-line/10 relative z-10">

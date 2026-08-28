@@ -49,12 +49,12 @@ export function TheFirmInteractive() {
       {/* Background radial spotlight and dynamic ambient particles */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         {/* Blob 1: Top Right Rich Gold Sand (Darkened) */}
-        <div 
-          className="absolute -top-[15%] -right-[5%] w-[550px] h-[550px] rounded-full bg-[rgba(196,168,131,0.48)] blur-[120px] animate-glow-1 pointer-events-none will-change-transform" 
+        <div
+          className="absolute -top-[15%] -right-[5%] w-[550px] h-[550px] rounded-full bg-[rgba(196,168,131,0.48)] blur-[120px] animate-glow-1 pointer-events-none will-change-transform"
         />
         {/* Blob 2: Bottom Left Soft Bronze Champagne (Darkened) */}
-        <div 
-          className="absolute -bottom-[15%] -left-[5%] w-[650px] h-[650px] rounded-full bg-[rgba(173,148,114,0.36)] blur-[130px] animate-glow-2 pointer-events-none will-change-transform" 
+        <div
+          className="absolute -bottom-[15%] -left-[5%] w-[650px] h-[650px] rounded-full bg-[rgba(173,148,114,0.36)] blur-[130px] animate-glow-2 pointer-events-none will-change-transform"
         />
         <div
           aria-hidden
@@ -68,7 +68,7 @@ export function TheFirmInteractive() {
 
       <div className="shell relative z-10 py-24 md:py-36">
         <div className="grid gap-16 lg:grid-cols-[400px_1fr] lg:gap-24">
-          
+
           {/* Left Sticky Sidebar: Header Only (Light Theme) */}
           <div className="lg:sticky lg:top-36 lg:self-start space-y-6">
             <div className="flex items-center gap-3 text-bronze">
@@ -85,7 +85,7 @@ export function TheFirmInteractive() {
 
           {/* Right Panel: Narrative & Tabs (Light Theme) */}
           <div className="space-y-14">
-            
+
             {/* Lead Narrative Block */}
             <FadeIn>
               <div className="border-l-2 border-bronze pl-8 py-2">
@@ -97,7 +97,7 @@ export function TheFirmInteractive() {
 
             {/* Sliding interactive tabs system */}
             <div className="space-y-8 pt-10 border-t border-line-dark/10">
-              
+
               {/* Tab Toggles Bar with layout transitions */}
               <div className="flex flex-wrap gap-2 md:gap-3 border-b border-line-dark/10 pb-4">
                 {tabs.map((tab, idx) => {
@@ -106,9 +106,8 @@ export function TheFirmInteractive() {
                     <button
                       key={tab.id}
                       onClick={() => setActiveTab(idx)}
-                      className={`relative px-4 py-2.5 rounded-md text-[13px] font-medium tracking-wide transition-colors duration-300 cursor-pointer ${
-                        isActive ? "text-bronze" : "text-ink/50 hover:text-ink"
-                      }`}
+                      className={`relative px-4 py-2.5 rounded-md text-[13px] font-medium tracking-wide transition-colors duration-300 cursor-pointer ${isActive ? "text-bronze" : "text-ink/50 hover:text-ink"
+                        }`}
                     >
                       <span className="relative z-10 flex items-center gap-2">
                         <span className="font-mono text-[10px] opacity-80">{tab.id}</span>
