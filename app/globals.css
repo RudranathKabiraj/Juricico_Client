@@ -259,12 +259,20 @@
     animation: rise-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
+  .slide-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    animation: slide-left-in 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    will-change: transform, opacity;
+  }
+
   .rise-down {
     animation: rise-down 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   html.pre-loading .rise-line,
   html.pre-loading .rise,
+  html.pre-loading .slide-left,
   html.pre-loading .rise-down {
     animation-delay: 0.5s !important;
   }
@@ -289,6 +297,13 @@
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+@keyframes slide-left-in {
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 
@@ -336,6 +351,7 @@
 
   html.pre-loading .rise-line,
   html.pre-loading .rise,
+  html.pre-loading .slide-left,
   html.pre-loading .rise-down {
     animation-delay: 0.3s !important;
   }
@@ -384,6 +400,7 @@
 @media (prefers-reduced-motion: reduce) {
 
   .rise-line,
+  .slide-left,
   .rise {
     animation: none;
     opacity: 1;
@@ -391,6 +408,7 @@
   }
 
   html.pre-loading .rise-line,
+  html.pre-loading .slide-left,
   html.pre-loading .rise {
     animation-delay: 0s !important;
   }

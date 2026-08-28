@@ -64,7 +64,7 @@ export function Hero() {
           </h1>
 
           <div className="mt-10 flex flex-col gap-10 md:mt-10 md:flex-row md:items-end md:justify-between">
-            <p className="rise max-w-md text-[15.5px] leading-relaxed text-bone/80" style={{ animationDelay: "0.45s" }}>
+            <p className="slide-left max-w-md text-[15.5px] leading-relaxed text-bone/80" style={{ animationDelay: "0.45s" }}>
               Corporate, commercial and legal counsel designed around the realities of modern business — from New
               Delhi to seven cities across India.
             </p>
