@@ -69,7 +69,7 @@ export function TeamListInteractive({ teamMembers }: TeamListInteractiveProps) {
   }, [teamMembers]);
 
   return (
-    <motion.section 
+    <motion.section
       ref={containerRef}
       animate={{
         backgroundColor: backgroundColors[activeCard % backgroundColors.length],
@@ -83,7 +83,7 @@ export function TeamListInteractive({ teamMembers }: TeamListInteractiveProps) {
     >
       {/* Background spotlights transitioning position and color dynamically */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-        <div 
+        <div
           className="absolute inset-0 transition-all duration-1000 ease-out pointer-events-none"
           style={{
             background: "radial-gradient(var(--spotlight-pos), var(--spotlight-color), transparent 65%)",
@@ -101,7 +101,7 @@ export function TeamListInteractive({ teamMembers }: TeamListInteractiveProps) {
 
       <div className="shell relative z-10 py-16 md:py-24">
         <div className="grid gap-12 lg:grid-cols-[1fr_420px] lg:gap-24 items-start">
-          
+
           {/* Left Column: Bio Content (Scrolls naturally) */}
           <div className="space-y-32 md:space-y-48">
             {teamMembers.map((member, i) => {
@@ -176,11 +176,10 @@ export function TeamListInteractive({ teamMembers }: TeamListInteractiveProps) {
                         {member.bio.map((para, pi) => (
                           <p
                             key={pi}
-                            className={`max-w-3xl leading-relaxed transition-colors duration-300 ${
-                              pi === 0
+                            className={`max-w-3xl leading-relaxed transition-colors duration-300 ${pi === 0
                                 ? "text-[17px] text-bone"
                                 : "text-[14.5px] text-fog"
-                            }`}
+                              }`}
                           >
                             {para}
                           </p>
