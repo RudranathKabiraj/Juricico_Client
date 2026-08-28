@@ -7,6 +7,8 @@ import { FadeIn } from "@/components/system/Reveal";
 import { CtaBanner } from "@/components/home/CtaBanner";
 import { cities } from "@/content/offices";
 
+import { BackgroundGradientAnimation } from "@/components/ui/background-gradient-animation";
+
 export const metadata: Metadata = {
   title: "About the Firm",
   description:
@@ -94,31 +96,32 @@ export default function AboutPage() {
       </section>
 
       {/* Presence Section */}
-      <section className="relative overflow-hidden bg-[#0c0c0b] text-ivory pb-12 md:pb-16 border-t border-line/10">
-        {/* Gradient blob backgrounds — keyframes in globals.css */}
-        <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-          <div className="absolute -top-[20%] -right-[10%] w-[500px] h-[500px] rounded-full bg-[rgba(180,154,106,0.07)] blur-[130px] animate-glow-presence-1 pointer-events-none will-change-transform" />
-          <div className="absolute -bottom-[20%] -left-[10%] w-[600px] h-[600px] rounded-full bg-[rgba(140,115,80,0.05)] blur-[140px] animate-glow-presence-2 pointer-events-none will-change-transform" />
-          <div
-            aria-hidden
-            className="absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(ellipse 65% 55% at 30% 40%, rgba(180,154,106,0.08), transparent 70%)",
-            }}
-          />
-        </div>
+      <section className="relative overflow-hidden bg-[#0c0c0b] text-ivory pb-8 md:pb-10 border-t border-line/10">
+        {/* Dynamic background gradient animation themed with darker gold/bronze/ink colors */}
+        <BackgroundGradientAnimation
+          containerClassName="absolute inset-0 h-full w-full"
+          className="absolute inset-0 pointer-events-none"
+          gradientBackgroundStart="rgb(11, 11, 10)"
+          gradientBackgroundEnd="rgb(19, 18, 16)"
+          firstColor="90, 77, 53"
+          secondColor="70, 58, 40"
+          thirdColor="55, 52, 44"
+          fourthColor="15, 14, 12"
+          fifthColor="10, 9, 8"
+          pointerColor="90, 77, 53"
+          interactive={true}
+        />
 
-        <div className="shell pt-24 md:pt-32 relative z-10">
+        <div className="shell pt-8 md:pt-10 relative z-10">
           <SectionHeading index="03" eyebrow="Presence" dark={true} />
           <h2 className="display mt-4 max-w-[20ch] text-balance text-[clamp(2rem,4vw,3.5rem)] text-ivory">
             Serving eight major cities <span className="italic text-gold">across India.</span>
           </h2>
         </div>
 
-        <FadeIn className="marquee-hover mt-10 border-y border-line/10 relative z-10">
+        <FadeIn className="marquee-hover mt-5 border-y border-line/10 relative z-10">
           <div
-            className="marquee-track flex w-max items-center animate-marquee py-6 md:py-8 will-change-transform"
+            className="marquee-track flex w-max items-center animate-marquee py-4 md:py-6 will-change-transform"
             aria-label="Cities where Juridico operates"
           >
             {row.map((c, i) => (

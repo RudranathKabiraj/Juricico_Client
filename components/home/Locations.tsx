@@ -3,6 +3,7 @@
 import { cities } from "@/content/offices";
 import { SectionHeading } from "@/components/system/SectionHeading";
 import { FadeIn } from "@/components/system/Reveal";
+import { BackgroundGradientAnimation } from "@/components/ui/background-gradient-animation";
 
 export function Locations() {
   const row = [...cities, ...cities];
@@ -11,14 +12,19 @@ export function Locations() {
     <section 
       className="relative overflow-hidden bg-ink pb-8 md:pb-10 min-h-[250px] flex flex-col justify-between"
     >
-      {/* Ambient background glow */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 60% 50% at 20% 55%, rgba(180,154,106,0.06), transparent 70%), radial-gradient(ellipse 50% 45% at 80% 35%, rgba(140,115,80,0.05), transparent 65%)",
-        }}
+      {/* Dynamic background gradient animation themed with darker gold/bronze/ink colors */}
+      <BackgroundGradientAnimation
+        containerClassName="absolute inset-0 h-full w-full"
+        className="absolute inset-0 pointer-events-none"
+        gradientBackgroundStart="rgb(11, 11, 10)"
+        gradientBackgroundEnd="rgb(19, 18, 16)"
+        firstColor="90, 77, 53"
+        secondColor="70, 58, 40"
+        thirdColor="55, 52, 44"
+        fourthColor="15, 14, 12"
+        fifthColor="10, 9, 8"
+        pointerColor="90, 77, 53"
+        interactive={true}
       />
 
       {/* ── FOREGROUND LAYER — Text details and marquee ────────── */}

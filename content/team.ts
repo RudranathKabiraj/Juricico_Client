@@ -65,7 +65,17 @@ export const team: TeamMember[] = [
     name: "Ambesh Tiwari",
     role: "Technology Partner",
     photo: "/team/ambesh-tiwari-hd.jpg",
-    bio: []
+    bio: [
+      "Ambesh Tiwari is an entrepreneurial marketer and a perfect mix of technology and management. He is currently running his own digital marketing agency.",
+      "Mr. Ambesh holds a PGDBA in Marketing from Symbiosis University, Pune, and completed his B.Tech in Electronics and Telecommunication. He is an entrepreneurial marketer with a proven track record of running successful marketing campaigns and increasing market share for leading companies.",
+      "With over 6+ years of experience devising and delivering complex marketing strategies for large brands as well as his own privately owned business venture, his expertise spans all channels of marketing including online, print, social media and more, which gives him a holistic approach and ensures he explores all avenues in the pursuit of attracting the target market for any organization."
+    ],
+    expertise: [
+      "Digital Marketing",
+      "Marketing Strategy",
+      "Campaign Management",
+      "Technology & Systems"
+    ]
   }
 ];
 
