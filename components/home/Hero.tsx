@@ -69,7 +69,7 @@ export function Hero() {
               Delhi to seven cities across India.
             </p>
 
-            <div className="rise flex flex-wrap items-center gap-4" style={{ animationDelay: "0.56s" }}>
+            <div className="rise hero-cta flex flex-wrap items-center gap-4" style={{ animationDelay: "0.56s" }}>
               <Link href="/practice" className="btn-solid">
                 Explore Practice Areas
                 <ArrowUpRight className="h-4 w-4 btn-arrow" />
