@@ -9,7 +9,7 @@ export function Locations() {
 
   return (
     <section 
-      className="relative overflow-hidden bg-ink pb-12 md:pb-16 min-h-[300px] flex flex-col justify-between"
+      className="relative overflow-hidden bg-ink pb-8 md:pb-10 min-h-[250px] flex flex-col justify-between"
     >
       {/* Ambient background glow */}
       <div
@@ -22,7 +22,7 @@ export function Locations() {
       />
 
       {/* ── FOREGROUND LAYER — Text details and marquee ────────── */}
-      <div className="shell pt-12 md:pt-16 relative z-10">
+      <div className="shell pt-8 md:pt-10 relative z-10">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           
           {/* Headline & Description Block */}
@@ -43,9 +43,9 @@ export function Locations() {
       </div>
 
       {/* Marquee strip bottom */}
-      <FadeIn className="marquee-hover mt-8 border-y border-line relative z-10">
+      <FadeIn className="marquee-hover mt-5 relative z-10">
         <div
-          className="marquee-track flex w-max items-center animate-marquee py-6 md:py-8"
+          className="marquee-track flex w-max items-center animate-marquee py-4 md:py-6"
           aria-label="Cities where Juridico operates"
         >
           {row.map((c, i) => (
