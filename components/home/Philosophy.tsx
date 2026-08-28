@@ -3,6 +3,8 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ScrollIllumination } from "@/components/system/AnimatedText";
+import { ShootingStars } from "@/components/ui/shooting-stars";
+import { StarsBackground } from "@/components/ui/stars-background";
 
 export function Philosophy() {
   const ref = useRef<HTMLDivElement>(null);
@@ -12,13 +14,26 @@ export function Philosophy() {
 
   return (
     <section ref={ref} className="relative overflow-hidden bg-ink">
+      {/* Ambient background glow */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 z-0"
         style={{
           background:
             "radial-gradient(ellipse 55% 50% at 75% 30%, rgba(180,154,106,0.09), transparent 65%), radial-gradient(ellipse 45% 55% at 15% 70%, rgba(140,115,80,0.07), transparent 60%)",
         }}
+      />
+      
+      {/* Background Star layers */}
+      <StarsBackground className="opacity-40" />
+      <ShootingStars
+        starColor="#B49A6A"
+        trailColor="rgba(140,115,80,0.3)"
+        minSpeed={8}
+        maxSpeed={20}
+        minDelay={1500}
+        maxDelay={4500}
+        className="opacity-60"
       />
       <div className="shell relative py-14 md:py-18 lg:py-17">
         <div className="flex items-center gap-4 text-fog">
