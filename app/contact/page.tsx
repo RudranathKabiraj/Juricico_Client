@@ -9,6 +9,7 @@ import { ArrowUpRight, Diamond } from "@/components/system/icons";
 
 import { ContactCityBg } from "@/components/contact/ContactCityBg";
 import { GlowCard } from "@/components/system/GlowCard";
+import { LightRays } from "@/components/system/LightRays";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -22,6 +23,17 @@ export default function ContactPage() {
     <>
       <section className="relative overflow-hidden bg-ink">
         <ContactCityBg />
+        <LightRays
+          raysOrigin="top-center"
+          raysColor="#b49a6a"
+          raysSpeed={0.6}
+          lightSpread={1.2}
+          rayLength={1.6}
+          followMouse={true}
+          mouseInfluence={0.05}
+          noiseAmount={0.02}
+          distortion={0.03}
+        />
         <div className="shell relative z-10 py-24 md:py-32">
 
           {/* Large display heading matching home page "Law, built" size */}
