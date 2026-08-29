@@ -60,13 +60,6 @@ export function Testimonials() {
         </div>
 
         <div className="relative mt-10 flex flex-1 items-start md:mt-12 min-h-[300px] sm:min-h-[280px] md:min-h-[400px]">
-          <span
-            aria-hidden
-            className="pointer-events-none absolute -left-2 -top-8 select-none font-display text-[7rem] italic leading-none text-bronze/20 md:-top-12 md:text-[9rem]"
-          >
-            &ldquo;
-          </span>
-
           <AnimatePresence mode="wait" custom={direction}>
             <motion.figure
               key={index}
@@ -75,8 +68,16 @@ export function Testimonials() {
               animate={{ opacity: 1, y: 0 }}
               exit={reduce ? undefined : { opacity: 0, y: direction >= 0 ? -60 : 60 }}
               transition={{ duration: 0.55, ease: EASE }}
-              className="relative z-10 max-w-4xl"
+              className="relative z-10 max-w-4xl flex flex-col items-start"
             >
+              <svg
+                className="h-8 w-8 text-bronze/30 mb-3 md:mb-4"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M14.017 21v-7.391c0-5.704 3.748-9.762 9-10.995l.983 1.956c-4.09 1.233-6 3.99-6 8v3.582h6.017V21H14.017Zm-12 0v-7.391c0-5.704 3.748-9.762 9-10.995l.983 1.956c-4.09 1.233-6 3.99-6 8v3.582h6.017V21H2.017Z" />
+              </svg>
               <blockquote className="display text-[clamp(1.5rem,3.4vw,2.6rem)] font-normal leading-[1.25] text-balance text-ink">
                 {t.quote}
               </blockquote>
